@@ -54,12 +54,12 @@
         "app/components/Configurator.tsx",
         "app/components/stonePreview.ts"
       ],
-      "driver": "on-demand Three.js draw, resize, keyboard and directional pointer; native vertical pan on touch",
+      "driver": "on-demand Three.js draw, resize, keyboard and directional pointer; native vertical pan on touch; the unchanged shadow map survives camera-only turns and same-size selection avoids reallocating the drawing buffer",
       "dependencies": [
         "same seed-derived baked mineral texture in public/art",
         "approved single, double and complex data"
       ],
-      "lifecycle": "load near view, no continuous render loop; dispose geometry, materials and events"
+      "lifecycle": "load near view, no continuous render loop; dispose geometry, materials and events; refresh shadows after geometry or context restoration and resize the canvas only when its display area changes"
     },
     {
       "target": "loader, header, FAQ marks, closing line",
@@ -137,5 +137,15 @@
       6,
       15
     ]
+  },
+  "performance": {
+    "stage": "Next.js Performance Optimization & Zero-Visual-Regression v1.0",
+    "baseline": "77d8776b24b6a5b4c1d40bd37ffc4c2581c9079b",
+    "assetDelivery": "All public assets, their semantic IDs, source and optimizer configuration preserved without new derivatives; the existing Next response/cache policies remain in force.",
+    "webgl": {
+      "shadow": "PCF soft shadow settings unchanged; the renderer invalidates on geometry changes and WebGL context restore",
+      "canvas": "do not reset identical canvas dimensions; use existing device pixel ratio and natural resize"
+    },
+    "evidence": "See private NEXTJS_PERFORMANCE_QA_REPORT.md for production and regression measurements; no field/device guarantee."
   }
 }

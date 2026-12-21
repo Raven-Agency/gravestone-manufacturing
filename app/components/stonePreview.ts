@@ -37,7 +37,7 @@ export function mount(host:HTMLElement,initial:Composition,grain:HTMLImageElemen
  let gpu:T.WebGLRenderer|null=null
  const probe=canvas(1)
  const gl=probe.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
- if(gl)try{gpu=new T.WebGLRenderer({canvas:probe,context:gl,alpha:true,antialias:true});gpu.setClearColor(0,0);gpu.setPixelRatio(Math.min(window.devicePixelRatio||1,2));gpu.shadowMap.enabled=true;gpu.shadowMap.type=T.PCFSoftShadowMap;gpu.toneMapping=T.ACESFilmicToneMapping;gpu.toneMappingExposure=1.28}catch{gpu=null}
+ if(gl)try{gpu=new T.WebGLRenderer({canvas:probe,context:gl,alpha:true,antialias:true});gpu.setClearColor(0,0);gpu.setPixelRatio(Math.min(window.devicePixelRatio||1,2));gpu.shadowMap.enabled=true;gpu.shadowMap.autoUpdate=false;gpu.shadowMap.type=T.PCFSoftShadowMap;gpu.toneMapping=T.ACESFilmicToneMapping;gpu.toneMappingExposure=1.28}catch{gpu=null}
  const vector=gpu?null:new SVGRenderer()
  if(vector){vector.setQuality('high');vector.setPrecision(2);vector.setClearColor(new T.Color('#1d2b3a'),0)}
  const renderer=gpu??vector!,surface=renderer.domElement
@@ -95,9 +95,15 @@ export function mount(host:HTMLElement,initial:Composition,grain:HTMLImageElemen
    const c=Math.cos(pitch);camera.position.set(target.x+Math.sin(yaw)*c*distance,target.y+Math.sin(pitch)*distance,target.z+Math.cos(yaw)*c*distance)
    camera.lookAt(target);camera.updateMatrixWorld();renderer.render(scene,camera)
  }
+ let renderWidth=0,renderHeight=0
  function fit(){
    const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight)
-   renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()
+   // Re-selecting a composition changes the fit distance, not the canvas size.
+   // Avoid reallocating the drawing buffer or the SVG viewport on every selection.
+   if(w!==renderWidth||h!==renderHeight){
+     renderWidth=w;renderHeight=h
+     renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()
+   }
    const span=Math.hypot(bounds.x,bounds.z)*.92
    distance=Math.max((bounds.y+Math.hypot(bounds.z,bounds.x)*.18)*.61,span*.60/camera.aspect)/Math.tan(T.MathUtils.degToRad(camera.fov/2))+.4
    draw()
@@ -136,11 +142,16 @@ export function mount(host:HTMLElement,initial:Composition,grain:HTMLImageElemen
    const box=new T.Box3().setFromObject(group)
    box.getCenter(target);box.getSize(bounds);target.y*=.95
    if(!gpu){floor.scale.set(bounds.x*.76,Math.max(bounds.z*.71,.67),1);floor.position.z=target.z}
+   // The light and all shadow casters are fixed during a viewer orbit/resize.
+   // Rebuild the map only when geometry changes; leave PCF, camera and fidelity intact.
+   if(gpu)gpu.shadowMap.needsUpdate=true
    fit()
  }
  const turn=(dx:number,dy:number)=>{yaw+=dx;pitch=T.MathUtils.clamp(pitch+dy,.035,.97);draw()}
  let active=-1,lastX=0,lastY=0,startX=0,startY=0,locked=false
  const events=new AbortController(),{signal}=events
+ // A restored GL context cannot reuse the previous shadow texture.
+ if(gpu)surface.addEventListener('webglcontextrestored',()=>{if(gpu)gpu.shadowMap.needsUpdate=true},{signal})
  host.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||e.button!==0)return
    active=e.pointerId;startX=lastX=e.clientX;startY=lastY=e.clientY;locked=e.pointerType==='mouse'
