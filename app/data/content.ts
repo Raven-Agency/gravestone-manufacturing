@@ -36,7 +36,7 @@ export const labels={
   demo:'Демо', example:'Пример',
 }
 export const navigation=[
-  {id:'variants',label:'Варианты'},{id:'services',label:'Услуги'},{id:'cost',label:'Стоимость'},{id:'faq',label:'Вопросы'},
+  {id:'variants',label:'Варианты'},{id:'services',label:'Услуги'},{id:'faq',label:'Вопросы'},
   {id:'workshop',label:'О мастерской'},{id:'contacts',label:'Контакты'},
 ] as const
 /** The fixed choices are copy-only. A verified display contact never becomes a destination. */

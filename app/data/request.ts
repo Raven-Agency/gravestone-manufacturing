@@ -1,16 +1,19 @@
+import {configurationLines,formats,type Composition} from './configuration.ts'
 import {content,labels,subjects,illustrative} from './content.ts'
 export type Draft={
   subject:keyof typeof subjects;model:string; services:string[];note:string
-  price:boolean; question:string
+  price:boolean; question:string; config?:Composition
 }
 export const initial=():Draft=>({subject:'unsure',model:'',services:[],note:'',price:false,question:''})
 export function setModel(d:Draft,id:string):Draft{
   const selected=content.models.find(m=>m.id===id)
-  return {...d,model:selected?.id||'',subject:selected?'new':d.subject}
+  const next={...d,model:selected?.id||'',subject:selected?'new' as const:d.subject}
+  if(next.config&&formats[next.config.form].id!==next.model)delete next.config
+  return next
 }
 export function changeSubject(d:Draft,subject:Draft['subject']):Draft{
   const reset=subject==='existing'||subject==='unsure'
-  return {...d,subject,model:reset?'':d.model,
+  return {...d,...(reset?{config:undefined}:{}),subject,model:reset?'':d.model,
     services:subject==='existing'?d.services.filter(id=>!['carving','sets'].includes(id)):d.services}
 }
 export function service(d:Draft,id:string,include=true):Draft{
@@ -28,6 +31,7 @@ export function message(d:Draft):string{
     'Здравствуйте!',
     d.subject==='new'?'Хочу обсудить новый памятник.':d.subject==='existing'?'Нужны работы на существующем месте.':'Помогите, пожалуйста, определить состав работ.',
     model?'Вариант для обсуждения: '+model.label.toLowerCase()+'.':'',
+    ...(d.config?configurationLines(d.config):[]),
     services.length?'Работы: '+services.map(s=>s.label.toLowerCase()).join(', ')+'.':'',
     d.price?labels.pricingText:'',
     faq?.label, d.note.trim(),

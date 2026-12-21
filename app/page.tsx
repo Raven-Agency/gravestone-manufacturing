@@ -1,4 +1,4 @@
-import {content,identity,labels,limits,navigation,rubles,illustrative,type Estimate,type Phase,type Question} from './data/content'
+import {content,identity,labels,limits,navigation,illustrative,type Phase,type Question} from './data/content'
 import {RequestProvider,Channels,MenuButton,QuestionButton,RequestButton} from './components/Request'
 import {Miniatures,Variants} from './components/Variants'
 import {Services} from './components/Services'
@@ -16,14 +16,14 @@ function Monogram({foot=false}:{foot?:boolean}){
 }
 function Nav({footer=false}:{footer?:boolean}){
  return <nav aria-label={footer?'Нижняя навигация':'Основная навигация'}>
-   {navigation.slice(0,4).map(link=><a href={'#'+link.id} key={link.id}>{link.label}</a>)}
+   {navigation.filter(link=>link.id!=='contacts').map(link=><a href={'#'+link.id} key={link.id}>{link.label}</a>)}
  </nav>
 }
 function Header(){
  return <header id="masthead">
    <Monogram/>
    <Nav/>
-   <div><a href="#contacts">{navigation[5].label}</a><MenuButton/></div>
+   <div><a href="#contacts">{navigation[4].label}</a><MenuButton/></div>
  </header>
 }
 function Pedestal(){
@@ -93,38 +93,14 @@ function Workshop(){
  const rows=content.phases
  return <section id="workshop" aria-labelledby="workshop-title" tabIndex={-1} className="chapter inset">
    <div className="lead-column">
-    <p className="eyebrow">{navigation[4].label}</p>
+    <p className="eyebrow">{navigation[3].label}</p>
     <h2 id="workshop-title">От эскиза до установки</h2>
-    <a className="under" href="#cost">{labels.prices}<Icon name="arrow"/></a>
+    <RequestButton/>
    </div>
    <div className="shelf">
     <Phases rows={rows.slice(0,limits.phases)}/>
     {rows.length>limits.phases&&<Extension label="Все этапы"><Phases from={limits.phases+1} rows={rows.slice(limits.phases)}/></Extension>}
     <Note show={illustrative(rows)}/>
-   </div>
- </section>
-}
-function Bill({bill}:{bill:Estimate}){
- const demo=bill.origin==='illustrative'
- return <article className="bill" data-record={bill.id}>
-   <h3>{bill.label}<Example yes={demo}/></h3>
-   <dl>{bill.lines.map(row=><div key={row.id}><dt>{row.label}</dt><dd>{rubles(row.amount)}</dd></div>)}
-   <div className="total"><dt>Итого</dt><dd>{rubles(bill.total)}</dd></div></dl>
-   <p>{bill.exclusions}</p>
-   <Note show={demo}>{labels.sampleCost} {labels.disclosure}</Note>
- </article>
-}
-function Cost(){
- const [first,...rest]=content.estimates
- return <section id="cost" tabIndex={-1} aria-labelledby="cost-title" className="chapter inset">
-   <div className="lead-column">
-    <p className="eyebrow">{navigation[2].label}</p>
-    <h2 id="cost-title">Из чего складывается стоимость</h2>
-    <RequestButton type="price"/>
-   </div>
-   <div className="shelf">
-    <Bill bill={first}/>
-    {rest.length>0&&<Extension label="Ещё сметы">{rest.map(row=><Bill key={row.id} bill={row}/>)}</Extension>}
    </div>
  </section>
 }
@@ -138,7 +114,7 @@ function Faq(){
  const rows=content.questions,each=(q:Question)=><QuestionRow key={q.id} q={q}/>
  return <section id="faq" aria-labelledby="faq-title" tabIndex={-1} className="chapter inset">
    <div className="lead-column">
-    <p className="eyebrow">{navigation[3].label}</p>
+    <p className="eyebrow">{navigation[2].label}</p>
     <h2 id="faq-title">Что нужно знать заранее?</h2>
    </div>
    <div className="shelf">
@@ -161,7 +137,7 @@ function Coda(){
  return <div className="coda" id="closing-scene">
    <div className="fragment"><Layer id="coda-stone" shape="coda" sizes="(max-width:760px) 76vw, 60vw"/></div>
    <section id="contacts" tabIndex={-1} aria-labelledby="contacts-title">
-     <span className="side-label" aria-hidden="true">{navigation[5].label}</span>
+     <span className="side-label" aria-hidden="true">{navigation[4].label}</span>
      <h2 id="contacts-title"><Layer id="lettering-finale" shape="finaltype" sizes="(max-width:760px) 85vw, (max-width:1080px) 44.1vw, 40vw" alt={identity.contactTitle}/></h2>
      <p className="pitch">{identity.pitch}</p>
      <ContactFacts/>
@@ -194,7 +170,6 @@ export default function Home(){
            <Services/>
            <Workshop/>
          </div></div>
-         <div id="estimate-scene"><Cost/></div>
        </div>
        <Faq/>
      </main>

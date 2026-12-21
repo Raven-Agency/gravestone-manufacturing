@@ -25,7 +25,7 @@ export function gallery(){
  }
  function refresh(){
    for(const surface of find<HTMLElement>('.samples')){
-     const items=find<HTMLElement>('button[data-model]',surface)
+     const items=find<HTMLElement>('[data-model]',surface)
      const next=items.map(e=>e.dataset.model!)
      const prev=windows.get(surface)
      windows.set(surface,next)

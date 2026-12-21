@@ -11,6 +11,7 @@ function Work(){
  const {draft,open}=useOrder()
  const [selected,select]=useState(0)
  const tabs=useRef<HTMLDivElement>(null)
+ const touch=useRef<{x:number;y:number}|null>(null)
  const more=useRef<HTMLDetailsElement>(null)
  const chosen=list[selected]
  const group=list.slice(0,capacity).map((_,i)=>i)
@@ -37,7 +38,14 @@ function Work(){
       {s.label}<Example yes={s.origin==='illustrative'}/></button>)}</div>
     </details>}
     <div id="service-detail" role="tabpanel" aria-labelledby={'tab-'+chosen.id} tabIndex={0}>
-     <div className="folio">
+     <div className="folio" onTouchStart={e=>{
+       const t=e.touches[0];touch.current=e.touches.length===1&&matchMedia('(max-width:760px)').matches&&!(e.target as Element).closest('button,a')?{x:t.clientX,y:t.clientY}:null
+     }} onTouchCancel={()=>{touch.current=null}} onTouchEnd={e=>{
+       const start=touch.current;touch.current=null
+       if(!start||e.touches.length)return
+       const t=e.changedTouches[0],dx=t.clientX-start.x,dy=t.clientY-start.y
+       if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)activate(Math.min(total-1,Math.max(0,selected+(dx<0?1:-1))))
+     }}>
        <div className="relief"><Layer id="services-olive" shape="sprig" sizes="(max-width:760px) 44vw, 20vw"/></div>
        <div className="work-l">
          <h3>Что обсуждаем</h3><p>{chosen.task}</p>

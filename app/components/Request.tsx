@@ -2,6 +2,7 @@
 import {createContext, useContext, useEffect, useRef, useState, type ReactNode} from 'react'
 import {channels, content, identity, labels, navigation, subjects, type ChannelId} from '../data/content'
 import {changeSubject, initial, message, service, setModel, type Draft} from '../data/request'
+import {configurationLines} from '../data/configuration'
 import {visit} from '../motion/navigation'
 import {Icon, Note, Example} from './Shared'
 
@@ -12,10 +13,6 @@ type State={
   set:(value:Draft)=>void
   pickChannel:(id:ChannelId)=>void
   menu:()=>void
-  index:number
-  pick:(n:number)=>void
-  start:number
-  shift:(n:number)=>void
   revision:number
 }
 const Request=createContext<State|null>(null)
@@ -29,8 +26,6 @@ export function RequestProvider({children}:{children:ReactNode}){
  const [draft,setDraft]=useState(initial)
  const [screen,setScreen]=useState<Screen|null>(null)
  const [channel,setChannel]=useState<ChannelId>('telegram')
- const [index,pick]=useState(0)
- const [start,shift]=useState(0)
  const [revision,setRevision]=useState(0)
  const [edited,edit]=useState<string|null>(null)
  const [copy,setCopy]=useState<'ready'|'ok'|'error'>('ready')
@@ -53,7 +48,7 @@ export function RequestProvider({children}:{children:ReactNode}){
  const close=()=>show(null)
  const text=edited??message(draft)
  const stageTitle=screen==='draft'?'О чём спросить мастерскую?':screen==='copy'?'Выберите способ связи':'Разделы'
- const reset=()=>{setDraft(initial());edit(null);confirm(false);pick(0);shift(0);setRevision(n=>n+1);setChannel('telegram');title.current?.focus()}
+ const reset=()=>{setDraft(initial());edit(null);confirm(false);setRevision(n=>n+1);setChannel('telegram');title.current?.focus()}
  useEffect(()=>{
    const d=dialog.current
    if(d)d.dataset.interactive="true"
@@ -68,7 +63,7 @@ export function RequestProvider({children}:{children:ReactNode}){
    try{await navigator.clipboard.writeText(text);setCopy('ok')}
    catch{area.current?.focus();area.current?.select();setCopy('error')}
  }
- return <Request.Provider value={{draft,set,open,menu:()=>show('menu'),pickChannel,index,pick,start,shift,revision}}>
+ return <Request.Provider value={{draft,set,open,menu:()=>show('menu'),pickChannel,revision}}>
   {children}
   <dialog ref={dialog} id="request-panel" aria-labelledby="modal-heading" data-step={screen??'closed'} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
    <div className="dialog-sheet">
@@ -88,6 +83,7 @@ export function RequestProvider({children}:{children:ReactNode}){
         {content.models.map(m=><option key={m.id} value={m.id}>{m.label}{m.origin==='illustrative'?' · пример':''}</option>)}
         </select>
       </label>}
+      {draft.config&&<div className="draft-composition"><h3>Выбранная конфигурация</h3>{configurationLines(draft.config).map(line=><p key={line}>{line}</p>)}</div>}
       <fieldset><legend>Можно выбрать несколько работ</legend>
        <div className="options">{content.services.filter(s=>draft.subject!=='existing'||!['carving','sets'].includes(s.id)).map(s=><label key={s.id}>
          <input type="checkbox" checked={draft.services.includes(s.id)} onChange={e=>set(service(draft,s.id,e.target.checked))}/>

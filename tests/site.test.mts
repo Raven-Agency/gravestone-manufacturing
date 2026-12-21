@@ -49,3 +49,20 @@ test('Empty draft is useful and choice controls never address a real recipient',
  assert.equal(channels.length,3)
  for(const c of channels)assert.equal(c.destination,null)
 })
+
+test('Configurator choices survive the form/clipboard draft and cannot contradict a changed subject or model',async()=>{
+ const {basic,formats,configurationLines}=await import('../app/data/configuration.ts')
+ const {initial,changeSubject,setModel,message}=await import('../app/data/request.ts')
+ for(const form of ['single','double','complex'] as const)for(const stand of [true,false])for(const inscription of [true,false])for(const portrait of [true,false]){
+   const config={...basic,form,stand,inscription,portrait}
+   const d={...setModel(initial(),formats[form].id),config,note:'Мой вопрос'}
+   for(const line of configurationLines(config))assert.ok(message(d).includes(line))
+   if(form==='complex')assert.match(message(d),/тумба, цветник и обрамление/)
+   if(form==='double'&&portrait)assert.match(message(d),/два места для фото/)
+   if(!portrait&&!inscription)assert.match(message(d),/без надписи и фото/)
+   if(form!=='complex'&&!stand)assert.match(message(d),/без новой тумбы/)
+   assert.ok(!changeSubject(d,'existing').config);assert.ok(!setModel(d,'').config)
+   assert.ok(!setModel(d,form==='single'?'pair':'solo').config)
+   assert.equal(d.note,'Мой вопрос')
+ }
+})

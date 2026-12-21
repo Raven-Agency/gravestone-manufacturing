@@ -1,77 +1,50 @@
 import {gsap} from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
-import {camera,chapterControls,clamp,el,estimateHold,find,ids,write,type Stage} from './geometry'
+import {camera,clamp,el,find,ids,write,type Stage} from './geometry'
 
 /** One continuous background. Only the original foreground objects have tracks.
  *  Native scrolling determines every intermediate pose, in either direction. */
-export function mountStage(resumeId:string|undefined,cascade:boolean):Stage{
+export function mountStage(resumeId:string|undefined):Stage{
  gsap.registerPlugin(ScrollTrigger)
- const root=el('sequence'),stage=el('vista'),process=el('process'),bill=el('cost')
- const panels=ids.map(el),steps=panels[2]
- const h=innerHeight,hold=estimateHold(h)
+ const root=el('sequence'),stage=el('vista'),process=el('process')
+ const panels=ids.map(el)
+ const h=innerHeight
  const {travel,a,b,c,d,stops}=camera(panels.map(e=>e.offsetHeight),h)
  process.style.setProperty('--view',h+'px')
  process.style.setProperty('--travel',travel+'px')
  root.dataset.stage='pinned'
  root.dataset.holds=stops.join(',')
  root.dataset.edges=[a,b,c,d].join(',')
- if(cascade){
-   process.style.setProperty('--estimate-hold',hold+'px')
-   process.dataset.cascade='cover'
- }
- const track=cascade?process:root
+ const track=root
  let origin=track.getBoundingClientRect().top+scrollY
  const width=stage.clientWidth
  const first=(t:number)=>a+(b-a)*t, second=(t:number)=>c+(d-c)*t
- const sheetTop=()=>origin+travel+h-scrollY
- const outgoing=cascade?chapterControls(steps):[]
- const incoming=cascade?chapterControls(bill):[]
  const y=Math.min(h*.038,34)
  // ScrollTrigger samples the old flow position before the new hold is
  // restored. During that synchronous mount keep focus in the same chapter.
  let mounting=true
  const resume=panels.findIndex(p=>p.id===resumeId)
- let last=-1, partial=false,trigger:ScrollTrigger
+ let last=-1,trigger:ScrollTrigger
  let returned:HTMLElement|null=null
  function current(p:number){
    if(mounting&&resume>=0)p=stops[resume]
-   const edge=sheetTop()
-   const sweeping=cascade&&!mounting&&edge>.5&&edge<h
-   const covered=cascade&&(mounting?resumeId==='cost':edge<=.5)
    const between=(p>first(.125)&&p<first(.79))||(p>second(.12)&&p<second(.81))
-   const active=covered?4:between?3:p<first(.54)?0:p<second(.54)?1:2
+   const active=between?3:p<first(.54)?0:p<second(.54)?1:2
    const changed=active!==last
-   if(!changed&&!sweeping&&!partial)return
-   last=active;partial=sweeping
-   const pane=covered?bill:panels[active]
+   if(!changed)return
+   last=active
+   const pane=panels[active]
    if(changed)root.dataset.chapter=pane?.id??'crossing'
-   // An action stays usable until its actual focus box meets the moving
-   // edge. Do not send Tab to a sliced or fully covered control.
-   const billHidden=cascade&&!covered&&(!sweeping||bill.getBoundingClientRect().top>=h)
-   const blocked=sweeping?[
-     ...outgoing.filter(x=>x.getBoundingClientRect().bottom+5>edge),
-     ...incoming.filter(x=>x.getBoundingClientRect().bottom+5>h)
-   ]:[]
    const owner=document.activeElement
-   if(owner instanceof HTMLElement&&(
-     panels.some((p,i)=>i!==active&&p.contains(owner))||
-     billHidden&&bill.contains(owner)||blocked.some(x=>x.contains(owner))
-   )){
+   if(owner instanceof HTMLElement&&panels.some((p,i)=>i!==active&&p.contains(owner))){
      returned=owner.tabIndex>=0?owner:null
      stage.focus({preventScroll:true})
    }
    panels.forEach((element,i)=>{if(element.inert!==(i!==active))element.inert=i!==active})
-   if(cascade){
-     if(bill.inert!==billHidden)bill.inert=billHidden
-     for(const x of [...outgoing,...incoming]){
-       const inert=blocked.includes(x)
-       if(x.inert!==inert)x.inert=inert
-     }
-   }
    if(document.activeElement===stage){
      if(returned&&!returned.closest('[inert]')&&returned.isConnected){
        returned.focus({preventScroll:true});returned=null
-     }else if(pane&&(changed||!sweeping)){
+     }else if(pane){
        pane.focus({preventScroll:true});returned=null
      }
    }
@@ -94,10 +67,10 @@ export function mountStage(resumeId:string|undefined,cascade:boolean):Stage{
    // The two flanks open out along the arc. Withdraw the middle stone as
    // a whole: a cropped base must never be left floating above the gold.
    exit('#variants>.side-label',first(.09),first(.25))
-   exit('.wide .model-head, #model-explain>.pill',first(.09),first(.21))
-   exit('.wide .explanation, #variants>.notice',first(.085),first(.235))
+   exit('.configurator',first(.09),first(.21))
+   exit('#variants>.notice',first(.085),first(.235))
    exit('[data-layer=arc]',first(.18),first(.58),{scaleX:.80,transformOrigin:'50% 80%'})
-   const mounts=query('.wide button[data-model]')
+   const mounts=query('.wide [data-model]')
    // Measure the actual lettering, before setting its entrance pose.
    // Particularly on compact notebooks the flanks must clear its baseline.
    const clearTo=el('services-title').getBoundingClientRect().bottom+Math.min(20,.02*h)
@@ -161,14 +134,7 @@ export function mountStage(resumeId:string|undefined,cascade:boolean):Stage{
  },stage)
  mounting=false
  return {
-   target(id,pose){
-     if(cascade){
-       if(pose?.cover!=null&&pose.cover<1)return origin+travel+h*pose.cover
-       // Keep the moment after release on a responsive resize; do not
-       // send a reader already moving down the ledger back into its hold.
-       if(id==='cost'&&pose?.released!=null)return origin+travel+h+hold+pose.released
-       if(pose?.cover===1||id==='cost')return origin+travel+h+hold*.5
-     }
+   target(id){
      const node=document.getElementById(id)
      const i=panels.findIndex(p=>p===node||!!node&&p.contains(node))
      return i<0?null:origin+stops[i]*travel
@@ -176,19 +142,10 @@ export function mountStage(resumeId:string|undefined,cascade:boolean):Stage{
    reading(){
      const p=(scrollY-origin)/travel
      if(p<0)return null
-     if(cascade&&p>=1){
-       const edge=sheetTop()
-       if(edge>=-hold){
-         const cover=clamp(1-edge/h)
-         return {id:cover<.5?'workshop':'cost',cover}
-       }
-       const released=-edge-hold
-       if(released<h&&bill.getBoundingClientRect().bottom>h*.20)return {id:'cost',released}
-     }
      if(p>=1)return null
      const chapter=root.dataset.chapter
      const index=stops.reduce((n,x,i)=>Math.abs(x-p)<Math.abs(stops[n]-p)?i:n,0)
-     return {id:chapter&&chapter!=='crossing'&&chapter!=='cost'?chapter:ids[index]}
+     return {id:chapter&&chapter!=='crossing'?chapter:ids[index]}
    },
    update(){current(trigger.progress)},
    refresh(){
@@ -198,10 +155,9 @@ export function mountStage(resumeId:string|undefined,cascade:boolean):Stage{
    },
    destroy(){
      context.revert()
-     for(const p of [...panels,bill,...outgoing,...incoming])p.inert=false
+     for(const p of panels)p.inert=false
      for(const k of ['stage','holds','edges','chapter'])delete root.dataset[k]
-     delete process.dataset.cascade
-     for(const k of ['--view','--travel','--estimate-hold'])process.style.removeProperty(k)
+     for(const k of ['--view','--travel'])process.style.removeProperty(k)
      write(stage,'--wash','');write(stage,'--rule-in','');write(stage,'--twig-lines','')
    }
  }

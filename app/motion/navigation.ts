@@ -63,14 +63,14 @@ export function links(scene:()=>Stage|undefined){
  document.addEventListener('keydown',e=>{
    const active=document.activeElement,stage=scene()
    if(!stage||e.key!=='Tab'||!(active instanceof HTMLElement))return
-   const chapters:string[]=stage.target('cost')!=null?[...ids,'cost']:[...ids]
+   const chapters:string[]=[...ids]
    if(active.id==='vista'){
      const options=chapters.filter(id=>e.shiftKey?stage.target(id)!<scrollY-1:stage.target(id)!>scrollY+1)
      const point=e.shiftKey?options.at(-1):options[0]
      if(point){e.preventDefault();jump(point,true)}
      return
    }
-   const chapter=active.closest<HTMLElement>('#vista > section,#cost')
+   const chapter=active.closest<HTMLElement>('#vista > section')
    if(!chapter)return
    const i=chapters.indexOf(chapter.id)
    if(i<0)return
@@ -79,7 +79,7 @@ export function links(scene:()=>Stage|undefined){
    if(!next||(!e.shiftKey&&active!==controls.at(-1))||(e.shiftKey&&active!==controls[0]&&active!==chapter))return
    e.preventDefault()
    jump(next,true)
-   if(e.shiftKey||next==='cost')requestAnimationFrame(()=>{
+   if(e.shiftKey)requestAnimationFrame(()=>{
      const choices=chapterControls(el(next)).filter(x=>!x.closest('[inert]'))
      const target=e.shiftKey?choices.at(-1):choices[0]
      target?.focus({preventScroll:true})

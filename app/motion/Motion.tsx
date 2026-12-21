@@ -15,7 +15,6 @@ function mount(){
  const lifetime=new AbortController(), {signal}=lifetime
  const waiting=prepare(signal)
  const page=document.documentElement
- const estimate=el('cost')
  const main=el('top')
  const events=[layout,precise,mixed,reduce,'(any-pointer:coarse)','(orientation:portrait)']
  let stage:Stage|undefined, desktop:Desktop|undefined, scene:ReturnType<typeof details>|undefined
@@ -26,14 +25,14 @@ function mount(){
  const viewport=()=>[innerWidth,innerHeight,fine(),calm(),window.visualViewport?.scale??1].join(':')
  const nav=links(()=>stage)
  const currently=()=>ids.map(el)
- const gap=()=>Math.max(30,innerHeight*.044)
+ const gap=()=>Math.max(el('masthead').offsetHeight+8,innerHeight*.044)
  function fits(){
    return fine()&&!calm()&&(window.visualViewport?.scale??1)<=1.01&&!document.querySelector('.all-services[open],#workshop .extension[open]')&&
      currently().every(panel=>panel.offsetHeight+gap()*2<=innerHeight)
  }
  function focusPoint():Point|null{
    if(scrollY<1)return null
-   const focused=document.activeElement?.closest<HTMLElement>('#vista > section,#cost')
+   const focused=document.activeElement?.closest<HTMLElement>('#vista > section')
    const pose=stage?.reading()
    if(pose){
      const id=focused?.id??pose.id
@@ -43,7 +42,7 @@ function mount(){
      const box=panel.getBoundingClientRect()
      if(box.bottom>=innerHeight*.5&&box.top<=innerHeight*.5)return {id:panel.id,top:box.top}
    }
-   for(const id of ['hero',...ids,'cost','faq','contacts','colophon']){
+   for(const id of ['hero',...ids,'faq','contacts','colophon']){
      const section=el(id)
      if(section.inert)continue
      const box=section.getBoundingClientRect()
@@ -73,18 +72,17 @@ function mount(){
  function setup(reset=false){
    if(signal.aborted||paused)return
    const canHold=!!desktop&&fits()
-   const canCover=canHold&&!estimate.querySelector('details[open]')&&estimate.offsetHeight+gap()*2<=innerHeight
-   const nextKey=[viewport(),canHold,canCover,...currently().map(x=>x.offsetHeight)].join(':')
+   const nextKey=[viewport(),canHold,...currently().map(x=>x.offsetHeight)].join(':')
    if(!reset&&!replaced&&nextKey===key){stage?.refresh();redraw();return}
    const nextView=viewport()
    const previous=nextView!==view&&remembered?remembered:focusPoint()
    const active=document.activeElement
-   const control=active instanceof HTMLElement&&active.closest('#vista>section,#cost')&&active.tabIndex>=0?active:null
+   const control=active instanceof HTMLElement&&active.closest('#vista>section')&&active.tabIndex>=0?active:null
    view=nextView
    key=nextKey;replaced=false
    dispose()
    if(!calm()){
-     if(canHold)stage=desktop!.mountStage(previous?.id,canCover)
+     if(canHold)stage=desktop!.mountStage(previous?.id)
      scene=details()
      engraving=score()
      light=daylight()
@@ -170,7 +168,7 @@ function mount(){
  const measurements=new ResizeObserver(resize)
  function observe(){
    measurements.disconnect()
-   for(const node of [...currently(),el('hero'),el('workshop'),el('cost'),el('faq'),el('closing-scene')])measurements.observe(node)
+   for(const node of [...currently(),el('hero'),el('workshop'),el('faq'),el('closing-scene')])measurements.observe(node)
  }
  const selection=new MutationObserver(records=>{
    for(const record of records){
