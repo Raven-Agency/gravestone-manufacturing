@@ -56,13 +56,6 @@ function Hero(){
         <Layer id="title-right" shape="titleRight" sizes="(max-width:760px) 40vw, 35vw" eager/>
        </h1>
        <Pedestal/>
-       <button id="still" aria-label="Остановить свет на камне" aria-pressed="false" title="Остановить свет на камне" type="button" hidden>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor">
-          <circle cx="12" cy="12" r="11"/>
-          <path d="M10 8v8m4-8v8" strokeWidth="1.5"/>
-          <path d="M10 8l6 4-6 4Z" fill="currentColor" stroke="none"/>
-        </svg>
-       </button>
      </div>
      <div className="intro">
        <p className="lead">{identity.intro}</p>

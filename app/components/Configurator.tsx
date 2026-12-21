@@ -9,7 +9,7 @@ const formKeys=Object.keys(formats) as Format[]
 
 function Builder(){
  const [choice,choose]=useState<Composition>(basic)
- const [state,setState]=useState<'wait'|'ready'|'flat'|'failed'>('wait')
+ const [state,setState]=useState<'wait'|'ready'|'failed'>('wait')
  const host=useRef<HTMLDivElement>(null),preview=useRef<Preview|null>(null),current=useRef(choice)
  const {draft,open}=useOrder()
  useEffect(()=>{
@@ -26,28 +26,24 @@ function Builder(){
      import('./stonePreview').then(({mount})=>{
        if(closed)return
        const engine=mount(node,current.current)
-       preview.current=engine;setState(engine.fallback?'flat':'ready')
+       preview.current=engine;setState('ready')
      }).catch(()=>{if(!closed)setState('failed')})
    },{rootMargin:'350px'})
    observer.observe(node)
    return ()=>{closed=true;observer.disconnect();preview.current?.dispose();preview.current=null}
  },[])
- const ready=state==='ready'||state==='flat'
+ const ready=state==='ready'
  function update(patch:Partial<Composition>){choose(c=>({...c,...patch}))}
  return <div className="configurator">
   <header className="config-heading"><p className="eyebrow">Конструктор памятника</p><h3>Соберите свой вариант</h3></header>
   <div className="config-grid">
    <div className="config-view">
-    <div className="view-frame" ref={host} role="group" aria-label="Трёхмерная модель памятника. Клавиши со стрелками поворачивают модель." tabIndex={0}
+    <div className="view-frame" ref={host} role="group" aria-label="Трёхмерная модель памятника. Поверните её перетаскиванием или клавишами со стрелками." tabIndex={0}
       onKeyDown={e=>{const turns:Record<string,[number,number]>={ArrowLeft:[-.29,0],ArrowRight:[.29,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}
         if(e.key in turns&&ready){e.preventDefault();preview.current?.turn(...turns[e.key])}}}>
       {!ready&&<span className="view-status">{state==='failed'?'Предпросмотр недоступен. Выбрать комплект можно в настройках.':'Подготавливаем модель…'}</span>}
     </div>
-    <div className="view-toolbar"><span>{state==='flat'?'Упрощённое 3D':'Обзор 360°'}</span>
-     <div><button type="button" className="ring" disabled={!ready} aria-label="Повернуть модель влево" onClick={()=>preview.current?.turn(-.38,0)}><Icon name="left"/></button>
-     <button type="button" className="textbtn" disabled={!ready} onClick={()=>preview.current?.reset()}>Исходный вид</button>
-     <button type="button" className="ring" disabled={!ready} aria-label="Повернуть модель вправо" onClick={()=>preview.current?.turn(.38,0)}><Icon name="right"/></button></div>
-    </div>
+
    </div>
    <div className="config-controls">
     <fieldset><legend>Вид памятника</legend><div className="format-options">{formKeys.map(f=><label key={f}><input type="radio" name="config-form" value={f} checked={choice.form===f} onChange={()=>update({form:f})}/><span>{formats[f].label}</span></label>)}</div></fieldset>

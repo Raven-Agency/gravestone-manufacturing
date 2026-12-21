@@ -2,7 +2,7 @@ import * as T from 'three'
 import {SVGRenderer} from 'three/examples/jsm/renderers/SVGRenderer.js'
 import {hasStand,type Composition} from '../data/configuration'
 
-export type Preview={fallback:boolean;configure:(c:Composition)=>void;turn:(dx:number,dy:number)=>void;reset:()=>void;dispose:()=>void}
+export type Preview={configure:(c:Composition)=>void;turn:(dx:number,dy:number)=>void;dispose:()=>void}
 const TAU=Math.PI*2
 const canvas=(w:number,h=w)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
 function generator(seed:number){return ()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)}
@@ -168,10 +168,9 @@ export function mount(host:HTMLElement,initial:Composition):Preview{
    turn((lastX-e.clientX)*.013,(e.clientY-lastY)*.008);lastX=e.clientX;lastY=e.clientY
  },{signal})
  for(const name of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(name,()=>{active=-1;locked=false},{signal})
- const reset=()=>{yaw=.43;pitch=.20;draw()}
  configure(initial)
  const ro=new ResizeObserver(()=>fit());ro.observe(host)
- return {fallback:!gpu,turn,reset,configure,dispose(){
+ return {turn,configure,dispose(){
    ro.disconnect();events.abort();clear();floor.geometry.dispose()
    for(const m of [stone,edge,earth,letter,etched,cameo,floorMat])m.dispose()
    key.shadow.dispose();map?.dispose();env?.dispose();gpu?.dispose();surface.remove()

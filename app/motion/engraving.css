@@ -1,7 +1,7 @@
 /* Overture: an exhibition light crosses the *whole* relief while a small
    camera arc changes its relation to the type and the midnight backing.
    The cast swings on the ivory disc, but its contact stays under the foot. */
-.raking-light,#still{display:none}
+.raking-light{display:none}
 @media screen and (prefers-reduced-motion:no-preference) {
  .scene[data-exposure]:not([data-exposure=off]){
    --cycle:13s;--motion:paused;isolation:isolate
@@ -44,20 +44,11 @@
    background:linear-gradient(145deg,transparent 41%,#edf6ff1f 48%,#fffdef8c 51%,#e0ebff45 54%,transparent 62%);
    animation-name:bevel
  }
- #still:not([hidden]){
-   position:absolute;display:grid;place-items:center;right:5.7%;bottom:3.1%;z-index:2;
-   width:44px;height:44px;border-radius:50%;pointer-events:auto;color:var(--quiet)
- }
- #still[aria-pressed=false] path:last-child,#still[aria-pressed=true] path:first-of-type{display:none}
- #still svg circle{opacity:.64}
- #still:is(:focus-visible,:active),html[data-brush] #still:hover{color:var(--active);background:var(--surface)}
  @media(max-width:760px){
    .raking-light i:last-child{opacity:.75}
-   #still:not([hidden]){right:4%;bottom:2%}
    .scene[data-exposure]:not([data-exposure=off]) #headline{animation-name:none}
    .scene[data-exposure]:not([data-exposure=off]) .sculpture{animation-name:stone-close}
  }
- @media(max-height:590px) and (min-width:560px){#still:not([hidden]){left:1%;right:auto;top:44px;bottom:auto}}
 }
 @keyframes stone-camera{
  0%,100%{transform:translateX(-50%)}
