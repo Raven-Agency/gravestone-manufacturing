@@ -107,7 +107,7 @@ export function details(){
    // In a tall, natural-flow window the samples can already fit beside
    // the opening viewport. Keep them legible but give the arc a visible
    // settling distance instead of consuming its whole approach offscreen.
-   const alreadyHere=!pin&&group.top+scrollY<h*.72&&group.bottom+scrollY<h*1.10
+   const alreadyHere=group.top+scrollY<h*.72&&group.bottom+scrollY<h*1.10
    const v=alreadyHere?.58+.42*range(scrollY,0,Math.min(h*.24,group.height*1.15))
        :incoming(group.top,group.height)
    const arcLine=arc.querySelector('path')!

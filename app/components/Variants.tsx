@@ -1,4 +1,4 @@
-import {content,illustrative,labels} from '../data/content'
+import {content,illustrative,labels,limits} from '../data/content'
 import {Example,Note} from './Shared'
 import {Layer} from './Layer'
 import {Configurator} from './Configurator'
@@ -13,7 +13,7 @@ function Models({mini=false}:{mini?:boolean}){
      {!mini&&<svg data-layer="arc" aria-hidden="true" viewBox="0 0 1000 130" preserveAspectRatio="none">
       <path d="M-10 5Q102 80 232 95 M323 108Q365 115 429 118 M571 118Q602 116 627 112 M804 90Q916 64 1010 6" fill="none" stroke="currentColor" strokeWidth="2"/>
      </svg>}
-     {models.map(m=><figure key={m.id} data-model={m.id}>
+     {(mini?models.slice(0,limits.models):models).map(m=><figure key={m.id} data-model={m.id}>
         <span className="mini-mount" data-form={m.form}>
         <Layer id={(mini?'mini-':'model-')+m.id} shape={m.form} sizes={viewSizes(mini,m.form)} eager={mini} alt={m.description}/>
         <Layer id={(mini?'mini-base-':'model-base-')+m.id} shape={m.form==='complex'?'bed':'baseplate'} sizes={mini?'(max-width:760px) 57px, 6vw':'(max-width:760px) 26vw, 14vw'} eager={mini}/>

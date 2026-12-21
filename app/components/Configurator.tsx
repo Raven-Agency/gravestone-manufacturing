@@ -23,9 +23,10 @@ function Builder(){
    const observer=new IntersectionObserver(events=>{
      if(!events.some(r=>r.isIntersecting))return
      observer.disconnect()
-     import('./stonePreview').then(({mount})=>{
+     const mineral=new Image();mineral.src='/art/granite-grain.webp'
+     void Promise.all([import('./stonePreview'),mineral.decode().then(()=>mineral,()=>null)]).then(([{mount},grain])=>{
        if(closed)return
-       const engine=mount(node,current.current)
+       const engine=mount(node,current.current,grain)
        preview.current=engine;setState('ready')
      }).catch(()=>{if(!closed)setState('failed')})
    },{rootMargin:'350px'})

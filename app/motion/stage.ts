@@ -1,6 +1,6 @@
 import {gsap} from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
-import {camera,clamp,el,find,ids,write,type Stage} from './geometry'
+import {camera,el,find,ids,write,type Stage} from './geometry'
 
 /** One continuous background. Only the original foreground objects have tracks.
  *  Native scrolling determines every intermediate pose, in either direction. */
@@ -17,9 +17,9 @@ export function mountStage(resumeId:string|undefined):Stage{
  root.dataset.edges=[a,b,c,d].join(',')
  const track=root
  let origin=track.getBoundingClientRect().top+scrollY
- const width=stage.clientWidth
+ const faq=el('faq')
  const first=(t:number)=>a+(b-a)*t, second=(t:number)=>c+(d-c)*t
- const y=Math.min(h*.038,34)
+
  // ScrollTrigger samples the old flow position before the new hold is
  // restored. During that synchronous mount keep focus in the same chapter.
  let mounting=true
@@ -28,7 +28,7 @@ export function mountStage(resumeId:string|undefined):Stage{
  let returned:HTMLElement|null=null
  function current(p:number){
    if(mounting&&resume>=0)p=stops[resume]
-   const between=(p>first(.125)&&p<first(.79))||(p>second(.12)&&p<second(.81))
+   const between=(p>first(.12)&&p<first(.88))||(p>second(.09)&&p<second(.88))
    const active=between?3:p<first(.54)?0:p<second(.54)?1:2
    const changed=active!==last
    if(!changed)return
@@ -54,77 +54,46 @@ export function mountStage(resumeId:string|undefined):Stage{
    // Keep normalization independent of the last text track.
    tl.to({n:0},{n:1,duration:1,ease:'none'},0)
    const query=(selector:string)=>find<HTMLElement>(selector,stage)
-   const exit=(target:string|Element,from:number,to:number,pose:gsap.TweenVars={})=>{
-     const items=typeof target==='string'?query(target):[target]
-     if(items.length)tl.to(items,{opacity:0,...pose,duration:to-from},from)
+   // Two different transitions on one native scroll coordinate. No floating
+   // body copy: release the text in place; only the sprig and the paper edge move.
+   const tween=(els:Element[],vars:gsap.TweenVars,from:number,to:number)=>{
+     if(els.length)tl.to(els,{...vars,duration:to-from},from)
    }
-   const enter=(selector:string,from:number,to:number,pose:gsap.TweenVars={})=>{
-     const items=query(selector)
-     if(items.length)tl.from(items,{opacity:0,...pose,duration:to-from,immediateRender:true},from)
+   const fadeIn=(els:Element[],from:number,to:number)=>{
+     if(els.length)tl.fromTo(els,{opacity:0},{opacity:1,duration:to-from},from)
    }
-   tl.fromTo(stage,{'--wash':'0%'},{'--wash':'-3%',duration:b-a},a)
-     .to(stage,{'--wash':'5%',duration:d-c},c)
-   // The two flanks open out along the arc. Withdraw the middle stone as
-   // a whole: a cropped base must never be left floating above the gold.
-   exit('#variants>.side-label',first(.09),first(.25))
-   exit('.configurator',first(.09),first(.21))
-   exit('#variants>.notice',first(.085),first(.235))
-   exit('[data-layer=arc]',first(.18),first(.58),{scaleX:.80,transformOrigin:'50% 80%'})
-   const mounts=query('.wide [data-model]')
-   // Measure the actual lettering, before setting its entrance pose.
-   // Particularly on compact notebooks the flanks must clear its baseline.
-   const clearTo=el('services-title').getBoundingClientRect().bottom+Math.min(20,.02*h)
-   for(const node of mounts){
-     const x=node.offsetLeft+node.offsetWidth/2
-     const axis=clamp(x/width-.5,-.4,.4)
-     const middle=Math.abs(axis)<.085
-     const mount=node.querySelector('.mini-mount')!
-     const open=middle?.15:.19,closed=middle?.39:.57
-     const room=Math.max(0,clearTo-mount.getBoundingClientRect().top)
-     if(!middle)tl.to(mount,{y:Math.max(room,y*.47),duration:first(.28)-first(.145)},first(.145))
-     tl.to(mount,{
-       x:middle?0:Math.round(width*axis*.51),
-       ...(middle?{y:Math.max(room,y*1.52)}:{}),scale:middle?.75:.89,transformOrigin:'50% 92%',
-       duration:first(closed)-first(open)
-     },first(open))
-     exit(mount,first(middle?.24:.37),first(closed))
-     for(const label of node.querySelectorAll('.caption,.example'))exit(label,first(.10),first(.23))
-   }
-   // The countersign is already a complete word as the central slot opens.
-   // The carved sprig rises from its root; the ink line restores the tabs.
-   enter('#services-title',first(.25),first(.405),{scale:.93,y:-y*.55,transformOrigin:'30% 90%'})
-   enter('#services>.side-label',first(.55),first(.72))
-   const tabs=query('#services .tabs button')
-   tl.fromTo(stage,{'--rule-in':0},{'--rule-in':1,duration:first(.74)-first(.43)},first(.43))
-   tl.fromTo(stage,{'--twig-lines':0},{'--twig-lines':1,duration:first(.78)-first(.52)},first(.52))
-   enter('.relief',first(.39),first(.485))
-   tl.fromTo('.relief',{'--unfold':'32%',rotation:-11,scale:.86,transformOrigin:'27% 93%'},
-     {'--unfold':'100%',rotation:0,scale:1,duration:first(.72)-first(.39)},first(.39))
-   enter('#services .tabs button,.all-services',first(.59),first(.75))
-   enter('.work-l,.work-r',first(.59),first(.78))
-   enter('#service-detail>.notice',first(.66),first(.79))
-   // Second handoff: the sprig gives way to a vertical spine, on which
-   // each pair of number + description stays typeset as a single unit.
-   exit('.work-l,.work-r,#service-detail>.notice',second(.08),second(.225))
-   exit('.all-services,#services>.side-label',second(.09),second(.23))
-   for(const tab of tabs)exit(tab,second(.095),second(.24))
-   tl.to(stage,{'--rule-in':0,duration:second(.33)-second(.10)},second(.10))
-   tl.to(stage,{'--twig-lines':0,duration:second(.32)-second(.10)},second(.10))
-   exit('#services-title',second(.10),second(.23),{scale:.94,y:-y*.62})
-   tl.to('.relief',{x:-Math.round(width*.065),y:y*.33,scale:.77,rotation:-14,transformOrigin:'27% 93%',
-     duration:second(.54)-second(.20)},second(.20))
-   exit('.relief',second(.405),second(.54))
-   const stem=query('#workshop .shelf>.phases')[0]
-   tl.fromTo(stem,{'--line-end':0,'--line-show':1,borderLeftColor:'transparent'},
-     {'--line-end':1,'--line-show':0,borderLeftColor:getComputedStyle(stem).borderLeftColor,duration:second(.79)-second(.23)},second(.23))
-   const rows=query('#workshop .shelf>.phases li')
+   tl.addLabel('service-reading',stops[0]).addLabel('bronze-to-rule',a)
+     .addLabel('workshop-reading',stops[1]).addLabel('open-question-folio',c)
+     .addLabel('faq-reading',stops[2])
+   tl.to(stage,{'--wash':'4%',duration:b-a},a)
+     .to(stage,{'--wash':'-2%',duration:d-c},c)
+   const sprig=query('#services .relief'),spine=query('#workshop .shelf>.phases')[0]
+   const mark=spine.getBoundingClientRect().left
+   const sprigBox=sprig[0].getBoundingClientRect()
+   tween(query('#services-title,#services>.side-label,#services .tabs,#services .all-services,.work-l,.work-r,#service-detail>.notice'),{opacity:0},first(.12),first(.39))
+   tween(sprig,{x:mark-(sprigBox.left+sprigBox.width*.34),scale:.8,rotation:-9,transformOrigin:'34% 88%'},first(.10),first(.66))
+   tl.fromTo(sprig,{'--unfold':'100%',opacity:1},{'--unfold':'8%',opacity:0,immediateRender:false,duration:first(.73)-first(.43)},first(.43))
+   tl.set(panels[0],{visibility:'hidden'},first(.8))
+   tl.fromTo(spine,{'--line-end':0,'--line-show':1,borderLeftColor:'transparent'},
+     {'--line-end':1,'--line-show':0,borderLeftColor:getComputedStyle(spine).borderLeftColor,duration:first(.84)-first(.36)},first(.36))
+   const rows=query('#workshop .shelf>.phases>li')
    rows.forEach((row,i)=>{
-     const j=i/Math.max(1,rows.length-1)
-     const start=second(.23+.36*j)
-     tl.fromTo(row,{'--point':0,opacity:0},{'--point':1,opacity:1,duration:second(.35+.16*j+.25*j*j)-start},start)
+      const f=i/Math.max(1,rows.length-1)
+      fadeIn([row],first(.43+.2*f),first(.68+.17*f))
    })
-   enter('#workshop .eyebrow,#workshop-title',second(.5),second(.645))
-   enter('#workshop .under,#workshop .shelf>.notice,#workshop summary',second(.665),second(.81))
+   fadeIn(query('#workshop .lead-column,#workshop .notice,#workshop .extension'),first(.56),first(.86))
+   // A broad paper leaf moves up **over** the stationary workshop ledger.
+   // The opaque backing is confined to this handoff. The settled canvas
+   // remains the original continuous blue ground, including its ruled guides.
+   const rise=Math.min(h*.34,Math.max(faq.offsetHeight*.57,panels[1].offsetHeight*.53))
+   tl.set(faq,{visibility:'hidden'},0)
+     .set(faq,{visibility:'visible'},second(.07))
+     .fromTo(faq,{y:rise,clipPath:'inset(0 0 100% 0)'},
+       {y:0,clipPath:'inset(0 0 0% 0)',duration:second(.86)-second(.07),ease:'power1.inOut',immediateRender:true},second(.07))
+   tl.fromTo(faq,{'--paper':0},{'--paper':1,duration:second(.26)-second(.07)},second(.07))
+   tween([panels[1]],{opacity:0},second(.60),second(.84))
+   tl.set(panels[1],{visibility:'hidden'},second(.86))
+     .to(faq,{'--paper':0,duration:second(.97)-second(.85)},second(.85))
    trigger=ScrollTrigger.create({
      trigger:track,animation:tl,scrub:true,start:'top top',end:()=>'+='+travel,
      onUpdate:self=>current(self.progress),

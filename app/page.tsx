@@ -28,6 +28,7 @@ function Header(){
 }
 function Pedestal(){
  return <div className="sculpture" id="sculpture" aria-hidden="true">
+   <div className="plinth-camera">
    <div className="dais" data-layer="ground">
     <i data-layer="cast"/><i data-layer="contact"/>
    </div>
@@ -35,12 +36,13 @@ function Pedestal(){
    <div className="stele">
     <i data-layer="support-seam"/>
     <Layer id="stele" shape="hero" sizes="(max-width:760px) 33vw, (min-aspect-ratio: 16/10) 23vw, 27vw" critical/>
-    <span className="raking-light" aria-hidden="true"><i/><i/></span>
+    <span className="raking-light" aria-hidden="true"><i><b/></i><i><b/></i></span>
     <div className="inlay">
      <i data-layer="inlay-bounce"/>
      <Layer id="inlay-contact" shape="leaf" sizes="(max-width:760px) 10vw, 7vw" eager/>
      <Layer id="bronze-inlay" shape="leaf" sizes="(max-width:760px) 10vw, 7vw" eager/>
     </div>
+   </div>
    </div>
  </div>
 }
@@ -48,6 +50,7 @@ function Hero(){
  return <section id="hero" aria-labelledby="headline">
    <div className="stage">
      <div className="scene">
+       <i className="chamber-light" aria-hidden="true"/>
        <p className="eyebrow">{identity.type}</p>
        <h1 id="headline">
         <span className="sr">{identity.title}</span>
@@ -157,14 +160,14 @@ export default function Home(){
      <Header/>
      <main>
        <Hero/>
+       <Variants/>
        <div id="process">
-         <div id="sequence"><div id="vista" tabIndex={-1} role="group" aria-label="Варианты, состав работ и этапы">
-           <Variants/>
+         <div id="sequence"><div id="vista" tabIndex={-1} role="group" aria-label="Состав работ, этапы и вопросы">
            <Services/>
            <Workshop/>
+           <Faq/>
          </div></div>
        </div>
-       <Faq/>
      </main>
      <Coda/>
    </div>

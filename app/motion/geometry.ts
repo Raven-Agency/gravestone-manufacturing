@@ -2,7 +2,7 @@ export type Cleanup=()=>void
 export const clamp=(n:number,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n))
 export const smooth=(x:number)=>{const t=clamp(x);return t*t*(3-2*t)}
 export const range=(x:number,a:number,b:number)=>smooth((x-a)/(b-a))
-export const ids=['variants','services','workshop'] as const
+export const ids=['services','workshop','faq'] as const
 export const el=(id:string)=>document.getElementById(id)!
 export const find=<T extends Element=HTMLElement>(selector:string,root:ParentNode=document)=>Array.from(root.querySelectorAll<T>(selector))
 export const layout='(min-width:1024px) and (min-height:600px)'
@@ -18,7 +18,7 @@ export const fine=()=>{
  if(input==='touch')return false
  // Some detach/reattach sequences temporarily report neither coarse nor fine.
  // A real mouse movement can confirm the mode in that indeterminate case.
- return matchMedia(precise).matches||input==='mouse'&&(matchMedia(mixed).matches||!matchMedia('(any-pointer:coarse)').matches)
+ return matchMedia(precise).matches||input==='mouse'
 }
 export const calm=()=>matchMedia(reduce).matches
 export const write=(e:HTMLElement|SVGElement,k:string,v:string)=>{

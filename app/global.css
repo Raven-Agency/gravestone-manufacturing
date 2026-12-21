@@ -94,7 +94,7 @@ main section[id],#contacts,#colophon {scroll-margin-top:clamp(76px,7vw,112px)}
 .dais i,.stele i {position:absolute;pointer-events:none}
 .dais [data-layer=cast] {inset:21% 17% 0 -18%;background:linear-gradient(305deg,#02050c 21%,#0a111c 66%,#151f2c);clip-path:polygon(0 53%,61% 0%,100% 20%,91% 68%,31% 100%,0 100%)}
 .dais [data-layer=contact] {left:6.5%;right:5.5%;height:47%;bottom:22%;background:var(--contact);border-radius:50%;filter:blur(.28cqw);opacity:.85}
-.sculpture>[data-layer=support] {position:absolute;width:86%;bottom:5.4%;left:7%}
+.sculpture [data-layer=support] {position:absolute;width:86%;bottom:5.4%;left:7%}
 .stele {position:absolute;top:6.8%;left:50%;transform:translateX(-50%);height:82.65%;aspect-ratio:834/1498}
 .stele [data-layer=stele]{position:relative;width:100%;height:100%}
 .stele [data-layer=support-seam]{bottom:-.68%;left:9.1%;width:78%;height:1.35%;border-radius:38%;background:#03060a;filter:blur(.09cqw)}

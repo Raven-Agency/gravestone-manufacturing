@@ -1,93 +1,22 @@
-/* Overture: an exhibition light crosses the *whole* relief while a small
-   camera arc changes its relation to the type and the midnight backing.
-   The cast swings on the ivory disc, but its contact stays under the foot. */
-.raking-light{display:none}
-@media screen and (prefers-reduced-motion:no-preference) {
- .scene[data-exposure]:not([data-exposure=off]){
-   --cycle:13s;--motion:paused;isolation:isolate
- }
- html[data-delivery] .scene[data-exposure=run]{--motion:running}
- .scene[data-exposure]:not([data-exposure=off])::before{
-   content:"";position:absolute;inset:5% 21% 0;z-index:-1;
-   background:radial-gradient(ellipse at 48% 49%,#5879a73d,transparent 67%);
-   translate:calc(var(--eye-x,0px)*-2.2) calc(var(--eye-y,0px)*-1.6);
-   animation:chamber var(--cycle) ease-in-out infinite var(--motion)
- }
- .scene[data-exposure]:not([data-exposure=off]) .sculpture{
-   transform-origin:50% 93%;animation:stone-camera var(--cycle) ease-in-out infinite var(--motion)
- }
- .scene[data-exposure]:not([data-exposure=off]) #headline{
-   animation:distant-plane var(--cycle) ease-in-out infinite var(--motion)
- }
+.plinth-camera{position:absolute;inset:0;transform-origin:50% 93%}
+.raking-light,.chamber-light{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .scene[data-exposure]:not([data-exposure=off]){isolation:isolate}
+ .scene[data-exposure]:not([data-exposure=off]) .chamber-light{
+   display:block;position:absolute;inset:5% 21% 0;z-index:-1;background:radial-gradient(ellipse at 48% 49%,#5879a747,transparent 67%);
+   translate:calc(var(--eye-x,0px)*-2.2) calc(var(--eye-y,0px)*-1.6);opacity:.28;pointer-events:none}
  .scene[data-exposure]:not([data-exposure=off]) .dais [data-layer=cast]{
-   transform-origin:58% 36%;animation:shadow-angle var(--cycle) ease-in-out infinite var(--motion);
-   background:linear-gradient(325deg,#02050c 22%,#161e2d 80%);
-   clip-path:polygon(0 56%,51% 0,100% 20%,91% 67%,65% 83%,32% 100%,0 100%)
- }
- .scene[data-exposure]:not([data-exposure=off]) [data-layer=inlay-bounce]{
-   animation:reflected-key var(--cycle) ease-in-out infinite var(--motion)
- }
+   transform-origin:58% 36%;background:linear-gradient(325deg,#02050c 22%,#161e2d 80%);
+   clip-path:polygon(0 56%,51% 0,100% 20%,91% 67%,65% 83%,32% 100%,0 100%)}
  .raking-light[data-lamp]:not([data-lamp=off]){
    display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
-   mask-position:center;mask-size:100% 100%;mask-repeat:no-repeat
- }
+   mask-position:center;mask-size:100% 100%;mask-repeat:no-repeat}
  .raking-light i{inset:0;display:block;overflow:hidden}
- .raking-light i::before{
-   content:"";position:absolute;inset:-10% -55%;
-   background:linear-gradient(111deg,#04102500 9%,#04102569 29%,#0410254d 39%,#0d213003 50%,#f6fbff4f 57%,#fbfcfd23 64%,#c2dbff00 74%);
-   animation:carve var(--cycle) ease-in-out infinite var(--motion)
- }
- .raking-light i:last-child{
-   mask-image:radial-gradient(ellipse 42% 72% at 91% 55%,black 34%,transparent 100%)
- }
- .raking-light i:last-child::before{
-   background:linear-gradient(145deg,transparent 41%,#edf6ff1f 48%,#fffdef8c 51%,#e0ebff45 54%,transparent 62%);
-   animation-name:bevel
- }
- @media(max-width:760px){
-   .raking-light i:last-child{opacity:.75}
-   .scene[data-exposure]:not([data-exposure=off]) #headline{animation-name:none}
-   .scene[data-exposure]:not([data-exposure=off]) .sculpture{animation-name:stone-close}
- }
+ .raking-light i b{position:absolute;inset:-10% -55%;opacity:0;
+   background:linear-gradient(111deg,transparent 8%,#04102567 29%,#04102544 39%,transparent 50%,#f6fbff65 57%,#fbfcfd26 64%,transparent 74%)}
+ .raking-light i:last-child{mask-image:radial-gradient(ellipse 42% 72% at 91% 55%,black 34%,transparent 100%)}
+ .raking-light i:last-child b{background:linear-gradient(145deg,transparent 41%,#edf6ff2f 48%,#fffdef8c 51%,#e0ebff45 54%,transparent 62%)}
 }
-@keyframes stone-camera{
- 0%,100%{transform:translateX(-50%)}
- 36%{transform:translateX(-51.5%) scale(1.026)}
- 71%{transform:translateX(-48.9%) scale(1.012)}
-}
-@keyframes distant-plane{
- 0%,100%{transform:none}
- 36%{transform:translate(.62%,1.8%)}
- 71%{transform:translate(-.48%,.5%)}
-}
-@keyframes stone-close{
- 0%,100%{transform:translateX(-50%)}
- 45%{transform:translateX(-51.2%) scale(1.023)}
-}
-@keyframes shadow-angle{
- 0%,100%{transform:none;opacity:.97}
- 35%{transform:skewX(-19deg) scaleX(1.1);opacity:.88}
- 72%{transform:skewX(12deg) scaleX(.91);opacity:1}
-}
-@keyframes chamber{
- 0%,100%{transform:translateX(10%);opacity:.4}
- 39%{transform:translateX(-12%);opacity:1}
- 75%{transform:translateX(-1%);opacity:.8}
-}
-@keyframes reflected-key{0%,100%{opacity:.45}39%{opacity:.86}72%{opacity:.24}}
-@keyframes carve{
- 0%,100%{transform:translateX(23%);opacity:.16}
- 23%{transform:translateX(9%);opacity:.96}
- 54%{transform:translateX(-25%);opacity:.85}
- 81%{transform:translateX(4%);opacity:.68}
-}
-@keyframes bevel{
- 0%,100%{transform:translateY(-61%);opacity:0}
- 23%{opacity:1}
- 57%{transform:translateY(61%);opacity:.1}
- 82%{opacity:.4}
-}
-
 /* Each mounted miniature retains its bedding. Never transform a loose stone
    or suggest the final illustration is an extra clickable control. */
 @media screen and (min-width:1024px){
@@ -100,7 +29,7 @@
  html[data-brush] .mini figure:hover .mini-mount img:first-child,.mini figure:active .mini-mount img:first-child{filter:brightness(1.18) contrast(1.12)}
  html[data-brush] .mini figure:hover .mini-mount img+img,.mini figure:active .mini-mount img+img{filter:brightness(1.09)}
  html[data-brush] .wide figure:hover .mini-mount img,.wide figure:active .mini-mount img{filter:contrast(1.25) brightness(1.13) saturate(.88)}
- html[data-brush] .wide figure:hover .caption,.wide figure:active .caption{color:var(--active);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.18em}
+ html[data-brush] .wide figure:hover .caption,.wide figure:active .caption{color:var(--active)}
  html[data-brush] .relief:hover img{filter:brightness(1.16) saturate(1.24) contrast(1.06)}
  html[data-brush] .fragment:hover img{filter:brightness(1.14) contrast(1.11)}
  html[data-brush] :is(.choices button,.all-services button,.tabs button):hover{color:var(--active)}
@@ -162,3 +91,6 @@ button.pill.light:active{color:var(--ink);background:var(--focus)}
    html[data-brush] .fragment:hover img{transform:scale(1.038);filter:brightness(1.09) contrast(1.07)}
  }
 }
+
+#masthead[data-offset]{background:#060d19;border-bottom-color:var(--line);backdrop-filter:none}
+@media(prefers-reduced-motion:no-preference){#masthead .brand{transform-origin:left center;transition:scale .18s ease-out}#masthead[data-offset] .brand{scale:.94}}

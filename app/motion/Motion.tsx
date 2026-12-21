@@ -24,10 +24,11 @@ function mount(){
  let remembered:Point|null=null,view=''
  const viewport=()=>[innerWidth,innerHeight,fine(),calm(),window.visualViewport?.scale??1].join(':')
  const nav=links(()=>stage)
+ document.addEventListener('studio:static',()=>{paused=true;dispose()},{signal})
  const currently=()=>ids.map(el)
  const gap=()=>Math.max(el('masthead').offsetHeight+8,innerHeight*.044)
  function fits(){
-   return fine()&&!calm()&&(window.visualViewport?.scale??1)<=1.01&&!document.querySelector('.all-services[open],#workshop .extension[open]')&&
+   return fine()&&!calm()&&(window.visualViewport?.scale??1)<=1.01&&!document.querySelector('.all-services[open],#workshop .extension[open],#faq details[open]')&&
      currently().every(panel=>panel.offsetHeight+gap()*2<=innerHeight)
  }
  function focusPoint():Point|null{
@@ -42,7 +43,7 @@ function mount(){
      const box=panel.getBoundingClientRect()
      if(box.bottom>=innerHeight*.5&&box.top<=innerHeight*.5)return {id:panel.id,top:box.top}
    }
-   for(const id of ['hero',...ids,'faq','contacts','colophon']){
+   for(const id of ['hero','variants',...ids,'contacts','colophon']){
      const section=el(id)
      if(section.inert)continue
      const box=section.getBoundingClientRect()
@@ -59,6 +60,9 @@ function mount(){
  function render(){
    paint=0
    if(!paused&&!document.hidden){
+     const mast=el('masthead')
+     if(scrollY>110&&!mast.hasAttribute('data-offset'))mast.dataset.offset=''
+     else if(scrollY<44&&mast.hasAttribute('data-offset'))delete mast.dataset.offset
      stage?.update()
      light?.sync()
      engraving?.sample()
@@ -72,9 +76,11 @@ function mount(){
  function setup(reset=false){
    if(signal.aborted||paused)return
    const canHold=!!desktop&&fits()
-   const nextKey=[viewport(),canHold,...currently().map(x=>x.offsetHeight)].join(':')
+   const nextKey=[viewport(),canHold,...(canHold?currently().map(x=>x.offsetHeight):[])].join(':')
    if(!reset&&!replaced&&nextKey===key){stage?.refresh();redraw();return}
    const nextView=viewport()
+   const inSameStage=nextView===view&&canHold&&!!stage?.reading()
+   const beforeY=scrollY
    const previous=nextView!==view&&remembered?remembered:focusPoint()
    const active=document.activeElement
    const control=active instanceof HTMLElement&&active.closest('#vista>section')&&active.tabIndex>=0?active:null
@@ -91,7 +97,11 @@ function mount(){
    }else{
      for(const a of document.getAnimations())if(a.effect instanceof KeyframeEffect&&a.effect.target?.closest('#top'))a.cancel()
    }
-   if(previous){
+   if(inSameStage){
+     // A layout refresh inside an active score is not a request to jump
+     // to the nearest reading stop. Preserve the visitor's actual scroll.
+     if(Math.abs(scrollY-beforeY)>1)scrollTo({top:beforeY,behavior:'instant'})
+   }else if(previous){
      const panel=el(previous.id)
      const fixed=stage?.target(previous.id,previous)
      // A cascade can become ineligible independently of the earlier
@@ -142,7 +152,7 @@ function mount(){
    if(previous!==enabled)resize()
  }
  function bindInput(){
-   if(desktopLayout()&&(matchMedia(precise).matches||matchMedia(mixed).matches||lastInput)){
+   if(desktopLayout()){
      if(lastInput)page.dataset.input=lastInput
      if(fine()&&lastInput==='mouse')page.dataset.brush=''
      else delete page.dataset.brush
@@ -168,13 +178,17 @@ function mount(){
  const measurements=new ResizeObserver(resize)
  function observe(){
    measurements.disconnect()
-   for(const node of [...currently(),el('hero'),el('workshop'),el('faq'),el('closing-scene')])measurements.observe(node)
+   for(const node of [...currently(),el('hero'),el('variants'),el('closing-scene')])measurements.observe(node)
  }
  const selection=new MutationObserver(records=>{
    for(const record of records){
      const e=record.target
      if(!(e instanceof Element))continue
-     if(e.matches('#vista,.samples,.tabs,#service-detail,.phases,.shelf,.work-r,.extension')){
+     const semantic=Array.from(record.addedNodes).concat(Array.from(record.removedNodes)).some(node=>
+       node instanceof Element&&node.matches('section[id],button[role=tab],[data-record],[data-model],.phases,.question,.extension,.work-r,.shelf'))
+     // Ignore transient measurement nodes that GSAP appends and removes
+     // while resolving units. Only actual changed records own a new score.
+     if(semantic&&e.matches('#vista,.samples,.tabs,#service-detail,.phases,.shelf,.work-r,.extension')){
        replaced=true
        if(e.id==='vista')observe()
        resize();return

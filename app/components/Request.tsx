@@ -24,7 +24,8 @@ export function useOrder(){
 
 export function RequestProvider({children}:{children:ReactNode}){
  const [draft,setDraft]=useState(initial)
- const [screen,setScreen]=useState<Screen|null>(null)
+ const [screen,setScreen]=useState<Screen>('menu')
+ const [isOpen,setOpen]=useState(false)
  const [channel,setChannel]=useState<ChannelId>('telegram')
  const [revision,setRevision]=useState(0)
  const [edited,edit]=useState<string|null>(null)
@@ -33,7 +34,7 @@ export function RequestProvider({children}:{children:ReactNode}){
  const dialog=useRef<HTMLDialogElement>(null)
  const area=useRef<HTMLTextAreaElement>(null)
  const title=useRef<HTMLHeadingElement>(null)
- const show=(mode:Screen|null)=>{setScreen(mode);setCopy('ready');confirm(false)}
+ const show=(mode:Screen|null)=>{if(mode)setScreen(mode);setOpen(!!mode);setCopy('ready');confirm(false)}
  const set=(next:Draft)=>{
    const prevText=message(draft),nextText=message(next)
    if(edited!==null && prevText!==nextText){
@@ -53,11 +54,11 @@ export function RequestProvider({children}:{children:ReactNode}){
    const d=dialog.current
    if(d)d.dataset.interactive="true"
    if(!d)return
-   if(screen){
+   if(isOpen){
     if(!d.open)d.showModal()
     d.scrollTop=0;title.current?.focus({preventScroll:true})
    }else if(d.open)d.close()
- },[screen])
+ },[screen,isOpen])
  async function copyText(){
    if(!text.trim())return
    try{await navigator.clipboard.writeText(text);setCopy('ok')}
@@ -65,7 +66,7 @@ export function RequestProvider({children}:{children:ReactNode}){
  }
  return <Request.Provider value={{draft,set,open,menu:()=>show('menu'),pickChannel,revision}}>
   {children}
-  <dialog ref={dialog} id="request-panel" aria-labelledby="modal-heading" data-step={screen??'closed'} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
+  <dialog ref={dialog} id="request-panel" aria-labelledby="modal-heading" data-step={isOpen?screen:'closed'} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
    <div className="dialog-sheet">
      <header><span className="eyebrow">{identity.name}</span><button className="iconbtn" aria-label="Закрыть" onClick={close}><Icon name="close"/></button></header>
      <h2 tabIndex={-1} ref={title} id="modal-heading">{stageTitle}</h2>

@@ -101,6 +101,12 @@ export function prepare(signal:AbortSignal){
    }
    return task
  }
+ error.querySelector('[data-static]')!.addEventListener('click',()=>{
+   // A bad font or image is not a reason to block the rest of the site.
+   document.dispatchEvent(new Event('studio:static'))
+   delete root.dataset.boot;root.dataset.delivery='static'
+   el('top').focus({preventScroll:true})
+ },{signal})
  const lazy=(img:HTMLImageElement)=>decodeOnce(img).catch(()=>{
    // Keep its genuine small static view; a failed layer cannot drive motion.
    img.dataset.quality='preview'

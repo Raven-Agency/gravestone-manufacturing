@@ -3,24 +3,13 @@ import {SVGRenderer} from 'three/examples/jsm/renderers/SVGRenderer.js'
 import {hasStand,type Composition} from '../data/configuration'
 
 export type Preview={configure:(c:Composition)=>void;turn:(dx:number,dy:number)=>void;dispose:()=>void}
-const TAU=Math.PI*2
+
 const canvas=(w:number,h=w)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
-function generator(seed:number){return ()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296)}
-/** Mineral grains at three distinct scales; metre-relative UVs also cover the bevels. */
-function granite(){
- const a=canvas(384),ctx=a.getContext('2d')!,rng=generator(753491),pixels=ctx.createImageData(384,384)
- for(let y=0;y<384;y++)for(let x=0;x<384;x++){
-   const k=(y*384+x)*4,v=33+13*rng()+4*Math.cos(x*TAU/96+1.6*Math.sin(y*TAU/192))+5*Math.sin((x+y)*TAU/128)
-   pixels.data[k]=v*.94;pixels.data[k+1]=v;pixels.data[k+2]=v*1.04;pixels.data[k+3]=255
- }
- ctx.putImageData(pixels,0,0)
- const colors=['#71777b','#4d5256','#0e1013','#9e9d96','#2c3032','#b1afa9','#41444a']
- for(let i=0;i<18000;i++){
-   const x=rng()*384,y=rng()*384,w=.38+Math.pow(rng(),3)*2.65,h=.3+rng()*1.24
-   ctx.globalAlpha=.16+rng()*.59;ctx.fillStyle=colors[Math.floor(rng()*colors.length)]
-   ctx.beginPath();ctx.moveTo(x-w,y);ctx.lineTo(x-w*.4,y-h);ctx.lineTo(x+w,y-h*.25);ctx.lineTo(x+.3*w,y+h);ctx.fill()
- }
- const tex=new T.CanvasTexture(a);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex
+/** Same deterministic mineral surface, rasterized once rather than painting
+ * 18,000 tiny vector paths synchronously as the visitor scrolls into the model. */
+function granite(source:HTMLImageElement){
+ const tex=new T.Texture(source);tex.needsUpdate=true
+ tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex
 }
 function reflection(){
  const a=canvas(512,256),g=a.getContext('2d')!
@@ -44,7 +33,7 @@ function rounded(w:number,h:number,r:number){
  const s=new T.Shape(),x=-w/2,y=0;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s
 }
 const strokes:Record<string,number[][][]>={П:[[[0,0],[0,1],[.66,1],[.66,0]]],А:[[[0,0],[.34,1],[.70,0]],[[.14,.42],[.55,.42]]],М:[[[0,0],[0,1],[.36,.40],[.72,1],[.72,0]]],Я:[[[.66,0],[.66,1],[.14,1],[0,.86],[0,.68],[.14,.54],[.66,.54]],[[.40,.54],[0,0]]],Т:[[[0,1],[.76,1]],[[.38,1],[.38,0]]],Ь:[[[0,1],[0,0],[.48,0],[.68,.13],[.68,.40],[.49,.53],[0,.53]]]}
-export function mount(host:HTMLElement,initial:Composition):Preview{
+export function mount(host:HTMLElement,initial:Composition,grain:HTMLImageElement|null):Preview{
  let gpu:T.WebGLRenderer|null=null
  const probe=canvas(1)
  const gl=probe.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
@@ -55,7 +44,7 @@ export function mount(host:HTMLElement,initial:Composition):Preview{
  surface.setAttribute('aria-hidden','true');host.appendChild(surface)
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.05,30)
  const group=new T.Group();scene.add(group)
- const map=gpu?granite():null,env=gpu?reflection():null
+ const map=gpu&&grain?granite(grain):null,env=gpu?reflection():null
  scene.environment=env
  const stone=gpu?new T.MeshStandardMaterial({color:0xe4e4e4,map,roughness:.27,metalness:.065,bumpMap:map,bumpScale:.0018,envMapIntensity:1.13})
     :new T.MeshLambertMaterial({color:0x474e57})
@@ -169,7 +158,8 @@ export function mount(host:HTMLElement,initial:Composition):Preview{
  },{signal})
  for(const name of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(name,()=>{active=-1;locked=false},{signal})
  configure(initial)
- const ro=new ResizeObserver(()=>fit());ro.observe(host)
+ let size=host.clientWidth+':'+host.clientHeight
+ const ro=new ResizeObserver(()=>{const next=host.clientWidth+':'+host.clientHeight;if(next!==size){size=next;fit()}});ro.observe(host)
  return {turn,configure,dispose(){
    ro.disconnect();events.abort();clear();floor.geometry.dispose()
    for(const m of [stone,edge,earth,letter,etched,cameo,floorMat])m.dispose()

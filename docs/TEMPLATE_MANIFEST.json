@@ -1,0 +1,141 @@
+{
+  "name": "Тихая грань",
+  "route": "/",
+  "baseline": "cd94172c022e9976da39a889b6facc2de4607807",
+  "engine": {
+    "gsap": "3.15.1",
+    "plugins": [
+      "ScrollTrigger"
+    ],
+    "renderer": "three 0.180.0 (WebGL2, SVG fallback)"
+  },
+  "controllers": [
+    {
+      "target": "hero/plinth, cast, bronze, chamber",
+      "source": "app/motion/grazing.ts",
+      "driver": "GSAP timeline: approach → bronze-catches-light → rest (4.57s)",
+      "dependencies": [
+        "decoded original stele alpha",
+        "same physical parent for monument and receiver",
+        "no input offsets on the idle camera"
+      ],
+      "lifecycle": "begins after readiness, pauses outside view, in dialogs, on background and during reading; reduced-motion omits the timeline; no manual hero button"
+    },
+    {
+      "target": "hero pointer, gallery arc, natural relief, closing fragment",
+      "source": "app/motion/scene.ts",
+      "driver": "damped local pointer and native scroll geometries",
+      "dependencies": [
+        "separate optical, contact and input transforms",
+        "bounds and remaining scroll"
+      ],
+      "lifecycle": "pointer only for actual fine input; listeners, frame and properties cleared on profile change"
+    },
+    {
+      "target": "services, workshop, faq",
+      "source": "app/motion/stage.ts",
+      "driver": "One scrubbed ScrollTrigger with a native sticky stage; leaf goes to the spine, next sheet covers held workshop",
+      "geometry": "measured section heights + masthead and safe clearance; independent reading holds from camera(sizes,h); reveal based on real distances",
+      "lifecycle": "disabled on phone/touch/reduced motion, short or crowded layouts, open extended content; restore reachable reading state and focus on teardown"
+    },
+    {
+      "target": "tabs and form/menu",
+      "source": [
+        "app/motion/feedback.ts",
+        "app/components/Request.tsx",
+        "app/motion/motion.css"
+      ],
+      "driver": "React owns choices and draft, local Web Animations tab marker, CSS top-layer enter/exit; native keyboard/focus",
+      "lifecycle": "immediate selection and native close; retain content for the visible closing edge, no external messages"
+    },
+    {
+      "target": "3D preview",
+      "source": [
+        "app/components/Configurator.tsx",
+        "app/components/stonePreview.ts"
+      ],
+      "driver": "on-demand Three.js draw, resize, keyboard and directional pointer; native vertical pan on touch",
+      "dependencies": [
+        "same seed-derived baked mineral texture in public/art",
+        "approved single, double and complex data"
+      ],
+      "lifecycle": "load near view, no continuous render loop; dispose geometry, materials and events"
+    },
+    {
+      "target": "loader, header, FAQ marks, closing line",
+      "source": [
+        "app/motion/Motion.tsx",
+        "app/motion/ready.ts",
+        "app/motion/score.ts"
+      ],
+      "driver": "readiness ledger, stable scroll state, real details dimensions",
+      "lifecycle": "no forced minimum delay, retry original source or enter static reading mode after failure"
+    }
+  ],
+  "data": {
+    "source": "app/data/content.ts",
+    "ids": "record.id",
+    "actual_defaults": {
+      "models": 3,
+      "services": 5,
+      "phases": 4,
+      "questions": 4,
+      "contacts": 0
+    },
+    "overflow": "Hero shows up to 3 previews. Full gallery uses all records. Service tabs and expanded list share selection; phases and FAQ use native details. No extra business claims or destination links."
+  },
+  "verification": {
+    "route": "/",
+    "profiles": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        430,
+        932
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        360,
+        740
+      ]
+    ],
+    "status": "Production build and browser journeys verified; see private report for emulation, timings and limitations.",
+    "eligibleInTest": [
+      "1920×1080",
+      "1440×900",
+      "1024×768"
+    ],
+    "fixtureCounts": [
+      0,
+      1,
+      5,
+      6,
+      15
+    ]
+  }
+}

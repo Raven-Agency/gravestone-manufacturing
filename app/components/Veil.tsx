@@ -21,8 +21,9 @@ export function Veil(){
      <small>Загрузка</small>
     </div>
     <div role="alert" hidden>
-      <p>Не удалось подготовить страницу. Проверьте соединение и повторите загрузку.</p>
+      <p>Не удалось подготовить страницу. Можно открыть статичную версию или повторить загрузку.</p>
       <button className="pill" type="button">Загрузить снова</button>
+      <button className="textbtn" type="button" data-static>Открыть без анимации</button>
     </div>
    </div>
    <script dangerouslySetInnerHTML={{__html:start}}/>
