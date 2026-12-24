@@ -1,0 +1,99 @@
+{
+  "key": "1205-ratusha",
+  "identity": {
+    "name": "Ратуша",
+    "type": "Памятники · Казань",
+    "intro": "Памятник вместе с оградой",
+    "description": "В казанской сети «Ратуша» изготавливают памятники и ограды. Чтобы сравнить варианты для участка, укажите вид камня, число надписей и размер ограды.",
+    "pitch": "Соберите вопросы о камне, оформлении и работах. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Ратуша"
+  },
+  "known": {
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "summary": "Схема стелы с одним полем для надписи.",
+        "clarify": "Уточните материал, размеры и оформление.",
+        "description": "Иллюстративная одиночная стела на тумбе",
+        "origin": "illustrative"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Семейный",
+        "summary": "Схема широкой стелы для двух надписей.",
+        "clarify": "Уточните расположение надписей и размеры камня.",
+        "description": "Схематический вариант оформления с двумя надписями",
+        "origin": "verified"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "summary": "Схематический пример сочетания стелы и обрамления.",
+        "clarify": "Состав комплекса и размеры оговариваются отдельно.",
+        "description": "Иллюстративный мемориальный комплекс со стелой и низким обрамлением",
+        "origin": "illustrative"
+      }
+    ],
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "task": "Опишите размеры и профиль будущей стелы.",
+        "question": "Какие параметры вы уже знаете?",
+        "origin": "verified"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "task": "Укажите длину сторон и расположение прохода.",
+        "question": "Какой тип ограждения хотите обсудить?",
+        "origin": "verified"
+      },
+      {
+        "id": "family",
+        "label": "Семейные памятники",
+        "task": "Определите число надписей.",
+        "question": "Какой ширины может быть стела?",
+        "origin": "verified"
+      },
+      {
+        "id": "tradition",
+        "label": "Мусульманские памятники",
+        "task": "Согласуйте требования к форме и надписи.",
+        "question": "Как оформить верхнюю часть стелы?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Что продумать при выборе ограды?",
+        "answer": "Отметьте длину сторон участка и место входа. Попросите сравнить сварную и кованую ограды и показать, как они сочетаются с выбранной стелой.",
+        "origin": "verified"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "location",
+        "kind": "address",
+        "label": "Город",
+        "value": "Казань",
+        "origin": "verified"
+      }
+    ]
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка заказа",
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "site": "https://pamyatniki-kazan.ru/stranicy/o-kompanii.html",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#13120e;--backdrop:#28271d;--dialog:#28271d;--surface:#28271d;--field:#28271d;--heading:#f3eedd;--display:#f3eedd;--body:#f3eedd;--active:#f3eedd;--action:#f3eedd;--ink:#13120e;--rule:#bcb58f;--outline:#bcb58f;--focus:#f3eedd;--quiet:color-mix(in srgb,#f3eedd 77%,#28271d);--muted:color-mix(in srgb,#f3eedd 72%,#28271d);} .world[data-client] .client-brand img:first-child{background:#eae5da;border-radius:3px;padding:3px 6px}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,182px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} :root:has(.world[data-client]){--guide:color-mix(in srgb,var(--heading) 15%,var(--canvas));--line:color-mix(in srgb,var(--heading) 23%,var(--canvas));--contact:color-mix(in srgb,var(--canvas) 82%,black)}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent);border-bottom-color:color-mix(in srgb,var(--outline) 13%,transparent)}",
+  "logo": "/client-art/brand-ratusha/mark.png",
+  "markKind": "wordmark"
+}

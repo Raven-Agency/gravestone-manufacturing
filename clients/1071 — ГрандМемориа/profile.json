@@ -1,0 +1,107 @@
+{
+  "key": "1071 — ГрандМемориа",
+  "identity": {
+    "name": "ГрандМемориа",
+    "type": "Памятники · Казань",
+    "intro": "Памятник или мемориальный комплекс",
+    "description": "В салоне на Журналистов, 31 обсудите, какие элементы нужны для одного участка: стела, ограда или цельный комплекс.",
+    "pitch": "Подготовьте вопросы о памятнике для «ГрандМемориа». Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · ГрандМемориа"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "monument",
+        "label": "Памятники",
+        "origin": "verified",
+        "task": "Сравните пропорции стелы, расположение и число надписей.",
+        "question": "С какого варианта формы начать сравнение?"
+      },
+      {
+        "id": "sets",
+        "label": "Комплексы",
+        "origin": "verified",
+        "task": "Определите, какие элементы объединить на участке.",
+        "question": "Что должно войти в единый комплекс?"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "origin": "verified",
+        "task": "Отметьте границы ограды и положение входа.",
+        "question": "Каковы границы участка и где нужен проход?"
+      },
+      {
+        "id": "engraving",
+        "label": "Гравировка",
+        "origin": "verified",
+        "task": "Наметьте место под надпись и выбранный мотив.",
+        "question": "Нужна только надпись или другое оформление?"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "origin": "verified",
+        "task": "Разделите сам памятник и подготовку места для установки.",
+        "question": "Есть ли основание? Что нужно сохранить на месте монтажа?"
+      },
+      {
+        "id": "tradition",
+        "label": "Мусульманские памятники",
+        "origin": "verified",
+        "task": "Обсудите форму памятника и требования к оформлению.",
+        "question": "Какие требования к форме и надписи для вас важны?"
+      },
+      {
+        "id": "item-9dc3a0a98",
+        "label": "Православные памятники",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какое оформление и расположение символов важно согласовать?"
+      },
+      {
+        "id": "item-7d25d0e8b",
+        "label": "Памятники на двоих",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Как разместить две надписи на одном памятнике?"
+      },
+      {
+        "id": "item-5ce5568e9",
+        "label": "Памятники военным",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какие элементы исполнения вы хотите уточнить?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Чем полезен эскиз комплекса?",
+        "answer": "На нём видны стела, цветник и обрамление. Для точного проекта передайте размеры участка после согласования.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Журналистов, 31"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#070e18;--backdrop:#112234;--dialog:#112234;--surface:#1c354d;--field:#112234;--heading:#d6e8f4;--display:#d6e8f4;--active:#e8f4fc;--action:#e8f4fc;--ink:#070e18;--rule:#86beec;--outline:#86beec;--focus:#e8f4fc;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,192px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} .world[data-client] .client-brand img:first-child{background:#edf2fa;border-radius:3px;padding:3px 6px}",
+  "markKind": "wordmark",
+  "logo": "/client-art/1071/grand.png",
+  "map": "https://2gis.ru/kazan/firm/70000001051321712",
+  "site": "https://grandmemoria.ru/"
+}

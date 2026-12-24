@@ -1,0 +1,92 @@
+{
+  "key": "1197-kamennoe-delo",
+  "identity": {
+    "name": "Каменное дело",
+    "type": "Интернет-магазин памятников",
+    "intro": "Камень и чугун для участка",
+    "description": "В каталоге интернет-магазина «Каменное дело» есть памятники из гранита и мрамора и отдельное направление чугунных изделий. Сравните состав заказа перед запросом.",
+    "pitch": "Запишите форму памятника и, если нужно, добавьте вопрос о чугунных элементах. Черновик можно скопировать.",
+    "status": "Демонстрационная страница · Каменное дело"
+  },
+  "known": {
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "summary": "Схема стелы с одним полем для надписи.",
+        "clarify": "Уточните материал, размеры и оформление.",
+        "description": "Иллюстративная одиночная стела на тумбе",
+        "origin": "illustrative"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Двойной",
+        "summary": "Схема широкой стелы для двух надписей.",
+        "clarify": "Уточните расположение надписей и размеры камня.",
+        "description": "Схематический вариант оформления с двумя надписями",
+        "origin": "illustrative"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "summary": "Схематический пример сочетания стелы и обрамления.",
+        "clarify": "Состав комплекса и размеры оговариваются отдельно.",
+        "description": "Иллюстративный мемориальный комплекс со стелой и низким обрамлением",
+        "origin": "verified"
+      }
+    ],
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "task": "Опишите пропорции стелы и пожелания по породе камня.",
+        "question": "Какую ширину и высоту вы рассматриваете?",
+        "origin": "verified"
+      },
+      {
+        "id": "stone",
+        "label": "Гранит и мрамор",
+        "task": "Сравните камень при одинаковых размерах памятника.",
+        "question": "Какие варианты гранита и мрамора нужно сопоставить?",
+        "origin": "verified"
+      },
+      {
+        "id": "iron",
+        "label": "Чугунные изделия",
+        "task": "Перечислите дополнительные изделия и отделите их от стоимости стелы.",
+        "question": "Какое изделие из чугуна вы хотите обсудить?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как запросить расчёт для Казани онлайн?",
+        "answer": "Сохраните выбранную форму и укажите город. Отдельно спросите о наличии чугунных деталей, способе передачи заказа и условиях доставки. Поездку в физический салон не планируйте: магазин перешёл на онлайн-формат.",
+        "origin": "verified"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "online",
+        "kind": "address",
+        "label": "Формат работы",
+        "value": "Интернет-магазин, без посещения салона",
+        "origin": "verified"
+      }
+    ]
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка заказа",
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия магазина."
+  },
+  "site": "https://pamyatniki74.ru/",
+  "logo": "/client-art/brand-delo/mark.png",
+  "markKind": "symbol",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#101112;--backdrop:#222426;--dialog:#222426;--field:#222426;--surface:#2a2d2e;--heading:#e6e5e2;--display:#e6e5e2;--body:#dededb;--active:#f5f4ee;--action:#f5f4ee;--focus:#f5f4ee;--ink:#101112;--rule:#b6b8b5;--outline:#b6b8b5}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} :root:has(.world[data-client]){--guide:color-mix(in srgb,var(--heading) 15%,var(--canvas));--line:color-mix(in srgb,var(--heading) 23%,var(--canvas));--contact:color-mix(in srgb,var(--canvas) 82%,black)}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent);border-bottom-color:color-mix(in srgb,var(--outline) 13%,transparent)}"
+}

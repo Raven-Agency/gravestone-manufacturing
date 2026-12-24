@@ -1,0 +1,55 @@
+{
+  "key": "1081 — Гранитная мастерская",
+  "identity": {
+    "name": "Гранитная мастерская",
+    "type": "Памятники · Тимофеевка",
+    "intro": "Памятник и работы на участке",
+    "description": "В Тимофеевке мастерская занимается памятниками и благоустройством захоронений. Подготовьте вопросы о камне и отдельно о работах на участке.",
+    "pitch": "Подготовьте вопросы о памятнике для этого адреса. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Гранитная мастерская"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "memorial",
+        "label": "Памятники и надгробия",
+        "task": "Запишите выбранный эскиз и число надписей.",
+        "question": "Какой камень, размер и силуэт нужно обсудить?",
+        "origin": "verified"
+      },
+      {
+        "id": "sitework",
+        "label": "Благоустройство захоронений",
+        "task": "Опишите существующее состояние участка.",
+        "question": "Что уже установлено и что вы хотите изменить?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как разделить запрос по памятнику и участку?",
+        "answer": "Опишите выбранную форму. Отдельно укажите, какие элементы участка уже есть и что требуется изменить. Возможность доставки и её условия уточните в мастерской.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Самарская область, село Тимофеевка, улица Строителей, 158г"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка вопросов",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}",
+  "map": "https://2gis.ru/togliatti/firm/70000001034157453"
+}

@@ -5,8 +5,8 @@ export type Draft={
   price:boolean; question:string; config?:Composition
 }
 export const initial=():Draft=>({subject:'unsure',model:'',services:[],note:'',price:false,question:''})
-export function setModel(d:Draft,id:string):Draft{
-  const selected=content.models.find(m=>m.id===id)
+export function setModel(d:Draft,id:string,collection=content):Draft{
+  const selected=collection.models.find(m=>m.id===id)
   const next={...d,model:selected?.id||'',subject:selected?'new' as const:d.subject}
   if(next.config&&formats[next.config.form].id!==next.model)delete next.config
   return next
@@ -22,11 +22,11 @@ export function service(d:Draft,id:string,include=true):Draft{
   if(include&&['carving','sets'].includes(id)&&d.subject==='existing') updated.subject='new'
   return updated
 }
-export function message(d:Draft):string{
-  const model=content.models.find(m=>m.id===d.model)
-  const services=content.services.filter(s=>d.services.includes(s.id))
-  const faq=content.questions.find(q=>q.id===d.question)
-  const demo=illustrative([...services,...(model?[model]:[]),...(faq?[faq]:[])])
+export function message(d:Draft,collection=content):string{
+  const model=collection.models.find(m=>m.id===d.model)
+  const services=collection.services.filter(s=>d.services.includes(s.id))
+  const faq=collection.questions.find(q=>q.id===d.question)
+  const demo=!!d.config||illustrative([...services,...(model?[model]:[]),...(faq?[faq]:[])])
   return [
     'Здравствуйте!',
     d.subject==='new'?'Хочу обсудить новый памятник.':d.subject==='existing'?'Нужны работы на существующем месте.':'Помогите, пожалуйста, определить состав работ.',

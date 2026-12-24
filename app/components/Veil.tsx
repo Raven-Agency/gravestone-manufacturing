@@ -12,11 +12,11 @@ const start = `(() => {
  }, 12000);
 })();`
 
-export function Veil(){
+export function Veil({name=identity.name}:{name?:string}){
  return <>
    <div id="veil">
     <div role="status" aria-busy="true">
-     <span>{identity.name}</span>
+     <span>{name}</span>
      <div className="thread" aria-hidden="true"><i/></div>
      <small>Загрузка</small>
     </div>

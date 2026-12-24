@@ -11,7 +11,7 @@ function Builder(){
  const [choice,choose]=useState<Composition>(basic)
  const [state,setState]=useState<'wait'|'ready'|'failed'>('wait')
  const host=useRef<HTMLDivElement>(null),preview=useRef<Preview|null>(null),current=useRef(choice)
- const {draft,open}=useOrder()
+ const {draft,open,scope}=useOrder()
  useEffect(()=>{
    current.current=choice
    preview.current?.configure(choice)
@@ -53,7 +53,7 @@ function Builder(){
     <fieldset><legend>Оформление стелы</legend><label className="config-option"><input type="checkbox" checked={choice.inscription} onChange={e=>update({inscription:e.target.checked})}/><span>Надпись</span></label>
      <label className="config-option"><input type="checkbox" checked={choice.portrait} onChange={e=>update({portrait:e.target.checked})}/><span>Место для фото</span></label>
     </fieldset>
-    <button className="pill light" aria-haspopup="dialog" onClick={()=>open({...setModel(draft,formats[choice.form].id),config:{...choice,stand:hasStand(choice)}})}>Добавить в запрос<Icon name="arrow"/></button>
+    <button className="pill light" aria-haspopup="dialog" onClick={()=>open({...setModel(draft,formats[choice.form].id,scope.content),config:{...choice,stand:hasStand(choice)}})}>Добавить в запрос<Icon name="arrow"/></button>
     <p className="notice">Это эскиз. Размеры, камень и основание согласуются с мастерской.</p>
    </div>
   </div>

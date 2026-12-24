@@ -1,0 +1,63 @@
+{
+  "key": "1076 — Ладья",
+  "identity": {
+    "name": "Ладья",
+    "type": "Памятники · Казань",
+    "intro": "Стела и цветник: выбираем вместе",
+    "description": "У «Ладьи» можно обсудить памятник из гранита и цветник. Укажите, нужен ли один элемент или сочетание для участка.",
+    "pitch": "Подготовьте вопросы о памятнике для «Ладья». Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Ладья"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "bed",
+        "label": "Цветники",
+        "origin": "verified",
+        "task": "Согласуйте цветник со стелой и размерами участка.",
+        "question": "Какой длины участок под цветник?"
+      },
+      {
+        "id": "custom",
+        "label": "Индивидуальные стелы",
+        "origin": "verified",
+        "task": "Передайте идею формы и расположения надписей.",
+        "question": "Какой контур и пропорции стелы хотите обсудить?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как уточнить оттенок гранита?",
+        "answer": "Спросите, какие образцы гранита доступны для выбранной формы, в том числе есть ли кордайский камень.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Адоратского, 2а"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#160c0f;--backdrop:#291a1e;--dialog:#291a1e;--surface:#39242b;--heading:#f0e2e4;--display:#e6d5dc;--rule:#d7a3b1;--outline:#d7b3bd;--active:#fff0f2;--action:#f5e8ec;--ink:#190e12;--focus:#fff2dc;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)}",
+  "map": "https://2gis.ru/kazan/firm/70000001017407059",
+  "site": "https://ladia-kzn.ru/"
+}

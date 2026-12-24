@@ -1,0 +1,86 @@
+{
+  "key": "1074-dusha",
+  "identity": {
+    "name": "Душа",
+    "type": "Памятники · Казань",
+    "intro": "Оформление памятника",
+    "description": "Для отделения на Маршала Чуйкова подготовьте два пожелания: размеры стелы и расположение надписи. В каталоге агентства есть и комбинированные памятники.",
+    "pitch": "Соберите вопросы о камне, оформлении и работах. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Душа"
+  },
+  "known": {
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "summary": "Схема стелы с одним полем для надписи.",
+        "clarify": "Уточните материал, размеры и оформление.",
+        "description": "Иллюстративная одиночная стела на тумбе",
+        "origin": "illustrative"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Двойной",
+        "summary": "Схема широкой стелы для двух надписей.",
+        "clarify": "Уточните расположение надписей и размеры камня.",
+        "description": "Схематический вариант оформления с двумя надписями",
+        "origin": "illustrative"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "summary": "Схематический пример сочетания стелы и обрамления.",
+        "clarify": "Состав комплекса и размеры оговариваются отдельно.",
+        "description": "Иллюстративный мемориальный комплекс со стелой и низким обрамлением",
+        "origin": "verified"
+      }
+    ],
+    "services": [
+      {
+        "id": "monument",
+        "label": "Памятники",
+        "task": "Наметьте размеры и пропорции камня.",
+        "question": "Какую форму вы хотите сравнить?",
+        "origin": "verified"
+      },
+      {
+        "id": "combined",
+        "label": "Комбинированные памятники",
+        "task": "Сопоставьте камни и расположение вставок.",
+        "question": "Какие элементы нужно выделить?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как сравнить два варианта оформления?",
+        "answer": "Сохраните выбранный вариант и укажите, какую надпись или портрет вы представляете. Сравнить образцы можно попросить именно в отделении на Чуйкова.",
+        "origin": "verified"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "location",
+        "kind": "address",
+        "label": "Адрес",
+        "value": "Казань, Маршала Чуйкова, 1а",
+        "origin": "verified"
+      }
+    ]
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка заказа",
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "site": "https://rit-rt.ru/product/pamyatniki/",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#111110;--backdrop:#282826;--dialog:#282826;--surface:#282826;--field:#282826;--heading:#f2f1e9;--display:#f2f1e9;--body:#f2f1e9;--active:#f2f1e9;--action:#f2f1e9;--ink:#111110;--rule:#beb9af;--outline:#beb9af;--focus:#f2f1e9;--quiet:color-mix(in srgb,#f2f1e9 77%,#282826);--muted:color-mix(in srgb,#f2f1e9 72%,#282826);} .world[data-client] .client-brand img:first-child{background:#dad8d4;border-radius:3px;padding:3px 6px}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,182px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} :root:has(.world[data-client]){--guide:color-mix(in srgb,var(--heading) 15%,var(--canvas));--line:color-mix(in srgb,var(--heading) 23%,var(--canvas));--contact:color-mix(in srgb,var(--canvas) 82%,black)}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent);border-bottom-color:color-mix(in srgb,var(--outline) 13%,transparent)}",
+  "logo": "/client-art/brand-dusha/mark.png",
+  "markKind": "wordmark",
+  "map": "https://2gis.ru/kazan/firm/70000001068029930"
+}

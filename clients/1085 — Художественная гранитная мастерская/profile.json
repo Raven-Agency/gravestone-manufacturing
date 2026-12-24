@@ -1,0 +1,48 @@
+{
+  "key": "1085 — Художественная гранитная мастерская",
+  "identity": {
+    "name": "Художественная гранитная мастерская",
+    "type": "Памятники · Можга",
+    "intro": "Памятник для одного или двух имён",
+    "description": "В мастерской на Наговицына можно обсудить памятник или надгробие. Сравните схемы и отметьте, сколько места оставить для надписи.",
+    "pitch": "Подготовьте вопросы о памятнике для этого адреса. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Художественная гранитная мастерская"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "memorial",
+        "label": "Памятники и надгробия",
+        "task": "Выберите общую композицию, чтобы описать её мастеру.",
+        "question": "Сколько имён нужно разместить и сколько места есть на участке?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Что подготовить к разговору в Можге?",
+        "answer": "Наметьте число надписей и свободное место на участке. С выбранной схемой обратитесь в мастерскую на Наговицына, 183; исполнение и размеры согласуйте лично.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Можга, улица Наговицына, 183, помещения 18–20"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка вопросов",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}",
+  "map": "https://2gis.ru/mozhga/firm/70000001077853270"
+}

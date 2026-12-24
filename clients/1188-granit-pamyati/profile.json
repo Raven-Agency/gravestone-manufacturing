@@ -1,0 +1,99 @@
+{
+  "key": "1188-granit-pamyati",
+  "identity": {
+    "name": "Гранит Памяти",
+    "type": "Памятники · Казань",
+    "intro": "Форма памятника и отделка",
+    "description": "В каталоге «Гранит Памяти» для Казани можно выбрать надгробие и оформление. Добавьте к эскизу вопрос о материале или гравировке.",
+    "pitch": "Соберите вопросы о камне, оформлении и работах. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Гранит Памяти"
+  },
+  "known": {
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "summary": "Схема стелы с одним полем для надписи.",
+        "clarify": "Уточните материал, размеры и оформление.",
+        "description": "Иллюстративная одиночная стела на тумбе",
+        "origin": "illustrative"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Двойной",
+        "summary": "Схема широкой стелы для двух надписей.",
+        "clarify": "Уточните расположение надписей и размеры камня.",
+        "description": "Схематический вариант оформления с двумя надписями",
+        "origin": "verified"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "summary": "Схематический пример сочетания стелы и обрамления.",
+        "clarify": "Состав комплекса и размеры оговариваются отдельно.",
+        "description": "Иллюстративный мемориальный комплекс со стелой и низким обрамлением",
+        "origin": "verified"
+      }
+    ],
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "task": "Опишите размеры и профиль будущей стелы.",
+        "question": "Какие параметры вы уже знаете?",
+        "origin": "verified"
+      },
+      {
+        "id": "engraving",
+        "label": "Гравировка",
+        "task": "Наметьте место под портрет или надпись.",
+        "question": "Какую часть камня отвести под рисунок?",
+        "origin": "verified"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "task": "Отделите работы на участке от изготовления изделия.",
+        "question": "Есть ли готовое основание?",
+        "origin": "verified"
+      },
+      {
+        "id": "restoration",
+        "label": "Реставрация",
+        "task": "Опишите повреждение и то, что хотите сохранить.",
+        "question": "Что уже есть на участке?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как сравнить отделку при одинаковой форме?",
+        "answer": "Выберите форму и уточните вид гравировки. Попросите отдельный расчёт камня и работ по установке, чтобы сравнить одинаковые комплектации.",
+        "origin": "verified"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "location",
+        "kind": "address",
+        "label": "Город",
+        "value": "Казань",
+        "origin": "verified"
+      }
+    ]
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка заказа",
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "site": "https://kazan.granit-pamyati.ru/pamyatniki/",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#061522;--backdrop:#102d3a;--dialog:#102d3a;--surface:#102d3a;--field:#102d3a;--heading:#e6eff1;--display:#e6eff1;--body:#e6eff1;--active:#e6eff1;--action:#e6eff1;--ink:#061522;--rule:#d68668;--outline:#d68668;--focus:#e6eff1;--quiet:color-mix(in srgb,#e6eff1 77%,#102d3a);--muted:color-mix(in srgb,#e6eff1 72%,#102d3a);} .world[data-client] .client-brand img:first-child{background:#f4f2e7;border-radius:3px;padding:3px 6px}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,182px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} :root:has(.world[data-client]){--guide:color-mix(in srgb,var(--heading) 15%,var(--canvas));--line:color-mix(in srgb,var(--heading) 23%,var(--canvas));--contact:color-mix(in srgb,var(--canvas) 82%,black)}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent);border-bottom-color:color-mix(in srgb,var(--outline) 13%,transparent)}",
+  "logo": "/client-art/brand-granit/mark.png",
+  "markKind": "wordmark"
+}

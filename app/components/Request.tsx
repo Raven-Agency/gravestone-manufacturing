@@ -1,13 +1,15 @@
 'use client'
 import {createContext, useContext, useEffect, useRef, useState, type ReactNode} from 'react'
-import {channels, content, identity, labels, navigation, subjects, type ChannelId} from '../data/content'
+import {channels, type Collection, type identity as referenceIdentity, labels, navigation, subjects, type ChannelId} from '../data/content'
 import {changeSubject, initial, message, service, setModel, type Draft} from '../data/request'
 import {configurationLines} from '../data/configuration'
 import {visit} from '../motion/navigation'
 import {Icon, Note, Example} from './Shared'
 
 type Screen='menu'|'draft'|'copy'
+type Scope={content:Collection;identity:typeof referenceIdentity}
 type State={
+  scope:Scope
   draft:Draft
   open:(patch?:Partial<Draft>)=>void
   set:(value:Draft)=>void
@@ -22,7 +24,8 @@ export function useOrder(){
  return ctx
 }
 
-export function RequestProvider({children}:{children:ReactNode}){
+export function RequestProvider({children,selected}:{children:ReactNode;selected:Scope}){
+ const scope=selected; const {content,identity}=scope
  const [draft,setDraft]=useState(initial)
  const [screen,setScreen]=useState<Screen>('menu')
  const [isOpen,setOpen]=useState(false)
@@ -36,7 +39,7 @@ export function RequestProvider({children}:{children:ReactNode}){
  const title=useRef<HTMLHeadingElement>(null)
  const show=(mode:Screen|null)=>{if(mode)setScreen(mode);setOpen(!!mode);setCopy('ready');confirm(false)}
  const set=(next:Draft)=>{
-   const prevText=message(draft),nextText=message(next)
+   const prevText=message(draft,content),nextText=message(next,content)
    if(edited!==null && prevText!==nextText){
      const old=prevText.split('\n'), fresh=nextText.split('\n')
      const keep=edited.split('\n').filter(line=>!old.includes(line)||fresh.includes(line))
@@ -47,7 +50,7 @@ export function RequestProvider({children}:{children:ReactNode}){
  const open=(patch:Partial<Draft>={})=>{set({...draft,...patch});show('draft')}
  const pickChannel=(id:ChannelId)=>{setChannel(id);show('copy')}
  const close=()=>show(null)
- const text=edited??message(draft)
+ const text=edited??message(draft,content)
  const stageTitle=screen==='draft'?'О чём спросить мастерскую?':screen==='copy'?'Выберите способ связи':'Разделы'
  const reset=()=>{setDraft(initial());edit(null);confirm(false);setRevision(n=>n+1);setChannel('telegram');title.current?.focus()}
  useEffect(()=>{
@@ -64,7 +67,7 @@ export function RequestProvider({children}:{children:ReactNode}){
    try{await navigator.clipboard.writeText(text);setCopy('ok')}
    catch{area.current?.focus();area.current?.select();setCopy('error')}
  }
- return <Request.Provider value={{draft,set,open,menu:()=>show('menu'),pickChannel,revision}}>
+ return <Request.Provider value={{scope,draft,set,open,menu:()=>show('menu'),pickChannel,revision}}>
   {children}
   <dialog ref={dialog} id="request-panel" aria-labelledby="modal-heading" data-step={isOpen?screen:'closed'} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===dialog.current)close()}}>
    <div className="dialog-sheet">
@@ -79,7 +82,7 @@ export function RequestProvider({children}:{children:ReactNode}){
       {Object.entries(subjects).map(([v,label])=><button key={v} aria-pressed={draft.subject===v} onClick={()=>set(changeSubject(draft,v as Draft['subject']))}>{label}</button>)}
       </div></fieldset>
       {draft.subject!=='existing'&&<label>Вариант памятника
-        <select value={draft.model} onChange={e=>set(setModel(draft,e.target.value))}>
+        <select value={draft.model} onChange={e=>set(setModel(draft,e.target.value,content))}>
         <option value="">Не выбран</option>
         {content.models.map(m=><option key={m.id} value={m.id}>{m.label}{m.origin==='illustrative'?' · пример':''}</option>)}
         </select>

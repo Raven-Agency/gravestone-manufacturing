@@ -1,14 +1,15 @@
 'use client'
 import {useRef,useState,type KeyboardEvent} from 'react'
-import {content,illustrative,labels,limits,identity} from '../data/content'
+import {illustrative,labels,limits} from '../data/content'
 import {service} from '../data/request'
 import {useOrder} from './Request'
 import {Icon,Example,Note} from './Shared'
 import {Layer} from './Layer'
 
-const list=content.services, capacity=limits.services,total=list.length
+const capacity=limits.services
 function Work(){
- const {draft,open}=useOrder()
+ const {draft,open,scope}=useOrder()
+ const list=scope.content.services,total=list.length
  const [selected,select]=useState(0)
  const tabs=useRef<HTMLDivElement>(null)
  const touch=useRef<{x:number;y:number}|null>(null)
@@ -26,7 +27,7 @@ function Work(){
  }
  return <section id="services" aria-labelledby="services-title" tabIndex={-1} className="services inset">
     <span className="side-label" aria-hidden="true">Услуги</span>
-    <h2 id="services-title"><Layer id="lettering-chapter" shape="chapter" sizes="(max-width:760px) 90vw, 55vw" alt={identity.servicesTitle}/></h2>
+    <h2 id="services-title"><Layer id="lettering-chapter" shape="chapter" sizes="(max-width:760px) 90vw, 55vw" alt={scope.identity.servicesTitle}/></h2>
     <div role="tablist" aria-label="Состав работ" className="tabs" ref={tabs}>
      {group.map(i=><button key={list[i].id} onClick={()=>activate(i)} role="tab" onKeyDown={e=>navigate(e,i)}
        id={'tab-'+list[i].id} aria-controls="service-detail" tabIndex={selected===i?0:-1} aria-selected={selected===i}>

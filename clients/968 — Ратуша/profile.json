@@ -1,0 +1,79 @@
+{
+  "key": "968 — Ратуша",
+  "identity": {
+    "name": "Ратуша",
+    "type": "Памятники · Казань",
+    "intro": "Семейный памятник и ограда",
+    "description": "В «Ратуше» на Четаева сравните стандартные, семейные и мусульманские памятники. Ограду можно обсудить отдельно.",
+    "pitch": "Подготовьте вопросы о памятнике для «Ратуша». Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Ратуша"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "monument",
+        "label": "Памятники",
+        "origin": "verified",
+        "task": "Сравните пропорции стелы, расположение и число надписей.",
+        "question": "С какого варианта формы начать сравнение?"
+      },
+      {
+        "id": "family",
+        "label": "Семейные памятники",
+        "origin": "verified",
+        "task": "Обсудите компоновку надписей для нескольких имён.",
+        "question": "Сколько полей для надписей предусмотреть?"
+      },
+      {
+        "id": "tradition",
+        "label": "Мусульманские памятники",
+        "origin": "verified",
+        "task": "Обсудите форму памятника и требования к оформлению.",
+        "question": "Какие требования к форме и надписи для вас важны?"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "origin": "verified",
+        "task": "Отметьте границы ограды и положение входа.",
+        "question": "Каковы границы участка и где нужен проход?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Что уточнить при выборе семейного памятника?",
+        "answer": "Укажите число надписей и доступную ширину участка. Спросите, как совместить памятник с оградой.",
+        "origin": "verified"
+      }
+    ],
+    "models": [
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Семейный",
+        "origin": "verified",
+        "summary": "Схематическое изображение вида, не фотография изделия.",
+        "clarify": "Уточните реальные размеры и материал.",
+        "description": "Пример формы: семейный"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Четаева, 35"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}",
+  "site": "https://pamyatniki-kazan.ru/stranicy/o-kompanii.html"
+}

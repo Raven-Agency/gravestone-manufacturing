@@ -1,0 +1,106 @@
+{
+  "key": "1193-pf-veles",
+  "identity": {
+    "name": "ПФ Велес",
+    "type": "Памятники · Казань",
+    "intro": "Камень для единого ансамбля",
+    "description": "В мастерской «Велес» делают стелы и комплексы из камня. Выберите основу композиции и укажите, нужен ли цветник или обрамление из того же материала.",
+    "pitch": "Соберите вопросы о камне, оформлении и работах. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · ПФ Велес"
+  },
+  "known": {
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "summary": "Схема стелы с одним полем для надписи.",
+        "clarify": "Уточните материал, размеры и оформление.",
+        "description": "Иллюстративная одиночная стела на тумбе",
+        "origin": "illustrative"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Двойной",
+        "summary": "Схема широкой стелы для двух надписей.",
+        "clarify": "Уточните расположение надписей и размеры камня.",
+        "description": "Схематический вариант оформления с двумя надписями",
+        "origin": "verified"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "summary": "Схематический пример сочетания стелы и обрамления.",
+        "clarify": "Состав комплекса и размеры оговариваются отдельно.",
+        "description": "Иллюстративный мемориальный комплекс со стелой и низким обрамлением",
+        "origin": "verified"
+      }
+    ],
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "task": "Опишите размеры и профиль будущей стелы.",
+        "question": "Какие параметры вы уже знаете?",
+        "origin": "verified"
+      },
+      {
+        "id": "vertical",
+        "label": "Вертикальные стелы",
+        "task": "Сопоставьте высоту стелы с шириной лица.",
+        "question": "Нужно ли одно поле для надписи?",
+        "origin": "verified"
+      },
+      {
+        "id": "horizontal",
+        "label": "Горизонтальные стелы",
+        "task": "Оцените доступную ширину.",
+        "question": "Сколько элементов расположить в ряд?",
+        "origin": "verified"
+      },
+      {
+        "id": "sets",
+        "label": "Комплексы",
+        "task": "Разместите стелу и дополнительные элементы.",
+        "question": "Что должно войти в общую композицию?",
+        "origin": "verified"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "task": "Отделите работы на участке от изготовления изделия.",
+        "question": "Есть ли готовое основание?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Что задать для единого комплекса?",
+        "answer": "Укажите, какие элементы должны сочетаться по цвету и обработке. Если уже знаете габариты участка, добавьте их к вопросу о проекте.",
+        "origin": "verified"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "location",
+        "kind": "address",
+        "label": "Адрес",
+        "value": "Казань, Дементьева, 1В, корпус 2",
+        "origin": "verified"
+      }
+    ]
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка заказа",
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "site": "https://veles-stone.ru/izgotovlenie-pamyatnikov",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#101317;--backdrop:#24282d;--dialog:#24282d;--surface:#24282d;--field:#24282d;--heading:#f3f5f4;--display:#f3f5f4;--body:#f3f5f4;--active:#f3f5f4;--action:#f3f5f4;--ink:#101317;--rule:#aeb6bc;--outline:#aeb6bc;--focus:#f3f5f4;--quiet:color-mix(in srgb,#f3f5f4 77%,#24282d);--muted:color-mix(in srgb,#f3f5f4 72%,#24282d);} .world[data-client] .client-brand img:first-child{background:#282d32;border-radius:3px;padding:3px 6px}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} :root:has(.world[data-client]){--guide:color-mix(in srgb,var(--heading) 15%,var(--canvas));--line:color-mix(in srgb,var(--heading) 23%,var(--canvas));--contact:color-mix(in srgb,var(--canvas) 82%,black)}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent);border-bottom-color:color-mix(in srgb,var(--outline) 13%,transparent)}",
+  "logo": "/client-art/brand-veles/mark.png",
+  "markKind": "symbol"
+}

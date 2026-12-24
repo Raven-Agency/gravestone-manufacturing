@@ -10,3 +10,9 @@ next-env.d.ts
 /ADAPTATION_GUIDE.md
 /assets-master/
 /qa/
+
+/CLIENT_OUTREACH.html
+/CLIENT_SOURCE_REPORT.md
+/CRM_REGISTER.md
+/private/
+/node_modules

@@ -1,0 +1,100 @@
+{
+  "key": "1086 — Нижегородская гранитная мастерская",
+  "identity": {
+    "name": "Нижегородская гранитная мастерская",
+    "type": "Памятники · Нижний Новгород",
+    "intro": "Вертикальная стела и оформление",
+    "description": "В отделении мастерской на Ефремова обсудите высоту стелы и расположение надписи. Сохраните выбранный вариант в черновике.",
+    "pitch": "Подготовьте вопросы о памятнике для этого адреса. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Нижегородская гранитная мастерская"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "design",
+        "label": "Оформление",
+        "origin": "verified",
+        "task": "Согласуйте рисунок и расположение элементов на камне.",
+        "question": "Что расположить на лицевой стороне камня?"
+      },
+      {
+        "id": "vertical",
+        "label": "Вертикальные стелы",
+        "origin": "verified",
+        "task": "Сравните высоту и ширину вертикальной модели.",
+        "question": "Какая высота соответствует вашим пожеланиям?"
+      },
+      {
+        "id": "horizontal",
+        "label": "Горизонтальные стелы",
+        "origin": "verified",
+        "task": "Сопоставьте ширину камня и число надписей.",
+        "question": "Какая ширина доступна на участке?"
+      },
+      {
+        "id": "item-7d25d0e8b",
+        "label": "Памятники на двоих",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Как разместить две надписи на одном памятнике?"
+      },
+      {
+        "id": "item-e5dfa03a7",
+        "label": "Столы и ограды",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какие границы участка и свободное место нужно учесть?"
+      },
+      {
+        "id": "cross",
+        "label": "Кресты",
+        "origin": "verified",
+        "task": "Уточните материал, размеры и способ крепления.",
+        "question": "Какие размеры и материал нужно уточнить?"
+      },
+      {
+        "id": "engraving",
+        "label": "Гравировка",
+        "origin": "verified",
+        "task": "Наметьте место под надпись и выбранный мотив.",
+        "question": "Нужна только надпись или другое оформление?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Что уточнить при выборе вертикальной модели?",
+        "answer": "Укажите желаемую высоту и количество надписей. Спросите, как это повлияет на размеры камня.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Нижний Новгород, Ефремова, 1"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#0a0c1a;--backdrop:#181c32;--dialog:#181c32;--surface:#252c49;--field:#181c32;--heading:#dbe0f2;--display:#dbe0f2;--active:#e8eaf4;--action:#e8eaf4;--ink:#0a0c1a;--rule:#b4bfe8;--outline:#b4bfe8;--focus:#e8eaf4;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,192px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} .world[data-client] .client-brand img:first-child{background:#edf2fa;border-radius:3px;padding:3px 6px}",
+  "markKind": "seal",
+  "logo": "/client-art/1086/nng.png",
+  "map": "https://2gis.ru/n_novgorod/firm/70000001111250441",
+  "site": "https://granit-nn.ru/kontaktyi.html"
+}

@@ -1,0 +1,107 @@
+{
+  "key": "973 — Меморис",
+  "identity": {
+    "name": "Меморис",
+    "type": "Памятники · Казань",
+    "intro": "Гранитный или мраморный памятник",
+    "description": "У «Меморис» в Казани можно выбрать памятник и обсудить установку. Сравните формы и подготовьте вопрос о материале.",
+    "pitch": "Подготовьте вопросы о памятнике для «Меморис». Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Меморис"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "origin": "verified",
+        "task": "Разделите сам памятник и подготовку места для установки.",
+        "question": "Есть ли основание? Что нужно сохранить на месте монтажа?"
+      },
+      {
+        "id": "engraving",
+        "label": "Гравировка",
+        "origin": "verified",
+        "task": "Наметьте место под надпись и выбранный мотив.",
+        "question": "Нужна только надпись или другое оформление?"
+      },
+      {
+        "id": "design",
+        "label": "Индивидуальный проект",
+        "origin": "verified",
+        "task": "Согласуйте рисунок и расположение элементов на камне.",
+        "question": "Какой силуэт и оформление вы хотите обсудить?"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "origin": "verified",
+        "task": "Отметьте границы ограды и положение входа.",
+        "question": "Каковы границы участка и где нужен проход?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как сравнить варианты из разного камня?",
+        "answer": "Сначала выберите близкую форму. Попросите расчёт одного комплекта в граните и мраморе с одинаковым оформлением.",
+        "origin": "verified"
+      }
+    ],
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "origin": "verified",
+        "summary": "Схематическое изображение вида, не фотография изделия.",
+        "clarify": "Уточните реальные размеры и материал.",
+        "description": "Пример формы: одиночный"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Двойной",
+        "origin": "verified",
+        "summary": "Схематическое изображение вида, не фотография изделия.",
+        "clarify": "Уточните реальные размеры и материал.",
+        "description": "Пример формы: двойной"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "origin": "verified",
+        "summary": "Схематическое изображение вида, не фотография изделия.",
+        "clarify": "Уточните реальные размеры и материал.",
+        "description": "Пример формы: комплекс"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Маршала Чуйкова, 69"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#0f0d0a;--backdrop:#211c16;--dialog:#211c16;--surface:#30291f;--field:#211c16;--heading:#e8d9bb;--display:#e8d9bb;--active:#f5eddf;--action:#f5eddf;--ink:#0f0d0a;--rule:#d8b576;--outline:#d8b576;--focus:#f5eddf;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,192px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} .world[data-client] .client-brand img:first-child{background:#f4eee4;border-radius:3px;padding:3px 6px}",
+  "markKind": "wordmark",
+  "logo": "/client-art/973/memoris.png",
+  "map": "https://yandex.com/maps/org/memoris/206220305528/",
+  "site": "https://pamytniki-kazan.ru/"
+}

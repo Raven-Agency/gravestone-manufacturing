@@ -1,0 +1,114 @@
+{
+  "key": "1092 — Гранитная мастерская Георгия Жилина",
+  "identity": {
+    "name": "Гранитная мастерская Георгия Жилина",
+    "type": "Памятники · Пермь",
+    "intro": "Как будет изготовлена стела",
+    "description": "Здесь находится производственный цех мастерской Жилина. Обсудите форму камня и индивидуальный проект; посещение цеха согласуйте заранее.",
+    "pitch": "Подготовьте вопросы о памятнике для этого адреса. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Гранитная мастерская Георгия Жилина"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "design",
+        "label": "Индивидуальный проект",
+        "origin": "verified",
+        "task": "Согласуйте рисунок и расположение элементов на камне.",
+        "question": "Какой силуэт и оформление вы хотите обсудить?"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "origin": "verified",
+        "task": "Разделите сам памятник и подготовку места для установки.",
+        "question": "Есть ли основание? Что нужно сохранить на месте монтажа?"
+      },
+      {
+        "id": "engraving",
+        "label": "Гравировка",
+        "origin": "verified",
+        "task": "Наметьте место под надпись и выбранный мотив.",
+        "question": "Нужна только надпись или другое оформление?"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "origin": "verified",
+        "task": "Отметьте границы ограды и положение входа.",
+        "question": "Каковы границы участка и где нужен проход?"
+      },
+      {
+        "id": "item-2475220c6",
+        "label": "Вазы и лампады",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какой элемент нужно сочетать со стелой?"
+      },
+      {
+        "id": "item-30ae4468a",
+        "label": "3D-проект",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какие размеры известны для предварительного проекта?"
+      },
+      {
+        "id": "item-00bac7993",
+        "label": "Портрет",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какой размер и расположение портрета вы рассматриваете?"
+      },
+      {
+        "id": "item-b74b0ad68",
+        "label": "Авторские памятники",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какую идею нужно отразить в форме?"
+      },
+      {
+        "id": "item-5ce5568e9",
+        "label": "Памятники военным",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какие элементы исполнения вы хотите уточнить?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Куда обращаться: в офис или в цех?",
+        "answer": "На Промышленной расположен производственный цех. Уточните место встречи до поездки.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Пермь, Промышленная, 135"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#101112;--backdrop:#1b1d1e;--dialog:#1b1d1e;--surface:#2b2d30;--field:#1b1d1e;--heading:#dedfdf;--display:#dedfdf;--active:#efefef;--action:#efefef;--ink:#101112;--rule:#c5c6c7;--outline:#c5c6c7;--focus:#efefef;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,192px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}",
+  "markKind": "wordmark",
+  "logo": "/client-art/1092/zhilin.png",
+  "map": "https://2gis.ru/perm/firm/70000001069453942",
+  "site": "https://granitmaster.biz/contacts/"
+}

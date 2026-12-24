@@ -1,0 +1,100 @@
+{
+  "key": "1072-ritual",
+  "identity": {
+    "name": "Ритуал",
+    "type": "Памятники · Казань",
+    "intro": "Стела по своему эскизу",
+    "description": "В городскую службу на Ершова можно обратиться за индивидуальным памятником или мемориальным комплексом. Отдельно укажите, потребуются ли гравировка и монтаж.",
+    "pitch": "Соберите вопросы о камне, оформлении и работах. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Ритуал"
+  },
+  "known": {
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Одиночный",
+        "summary": "Схема стелы с одним полем для надписи.",
+        "clarify": "Уточните материал, размеры и оформление.",
+        "description": "Иллюстративная одиночная стела на тумбе",
+        "origin": "illustrative"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Двойной",
+        "summary": "Схема широкой стелы для двух надписей.",
+        "clarify": "Уточните расположение надписей и размеры камня.",
+        "description": "Схематический вариант оформления с двумя надписями",
+        "origin": "illustrative"
+      },
+      {
+        "id": "ensemble",
+        "form": "complex",
+        "label": "Комплекс",
+        "summary": "Схематический пример сочетания стелы и обрамления.",
+        "clarify": "Состав комплекса и размеры оговариваются отдельно.",
+        "description": "Иллюстративный мемориальный комплекс со стелой и низким обрамлением",
+        "origin": "verified"
+      }
+    ],
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "task": "Опишите размеры и профиль будущей стелы.",
+        "question": "Какие параметры вы уже знаете?",
+        "origin": "verified"
+      },
+      {
+        "id": "engraving",
+        "label": "Гравировка",
+        "task": "Наметьте место под портрет или надпись.",
+        "question": "Какую часть камня отвести под рисунок?",
+        "origin": "verified"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "task": "Отделите работы на участке от изготовления изделия.",
+        "question": "Есть ли готовое основание?",
+        "origin": "verified"
+      },
+      {
+        "id": "sets",
+        "label": "Комплексы",
+        "task": "Разместите стелу и дополнительные элементы.",
+        "question": "Что должно войти в общую композицию?",
+        "origin": "verified"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как составить запрос на комплекс?",
+        "answer": "Перечислите элементы, которые хотите объединить, и размеры участка. Отдельно уточните стоимость гравировки и установки.",
+        "origin": "verified"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "location",
+        "kind": "address",
+        "label": "Адрес",
+        "value": "Казань, Николая Ершова, 25Б",
+        "origin": "verified"
+      }
+    ]
+  },
+  "workshopTitle": "От эскиза к разговору",
+  "workshopLabel": "Подготовка заказа",
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "site": "https://mupritual-kzn.ru/pamyatnik-na-mogilu",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#170e10;--backdrop:#302123;--dialog:#302123;--surface:#302123;--field:#302123;--heading:#f5e1d8;--display:#f5e1d8;--body:#f5e1d8;--active:#f5e1d8;--action:#f5e1d8;--ink:#170e10;--rule:#bb7775;--outline:#bb7775;--focus:#f5e1d8;--quiet:color-mix(in srgb,#f5e1d8 77%,#302123);--muted:color-mix(in srgb,#f5e1d8 72%,#302123);} .world[data-client] .client-brand img:first-child{background:#f7eee8;border-radius:3px;padding:3px 6px}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} :root:has(.world[data-client]){--guide:color-mix(in srgb,var(--heading) 15%,var(--canvas));--line:color-mix(in srgb,var(--heading) 23%,var(--canvas));--contact:color-mix(in srgb,var(--canvas) 82%,black)}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent);border-bottom-color:color-mix(in srgb,var(--outline) 13%,transparent)}",
+  "logo": "/client-art/brand-ritual/mark.png",
+  "markKind": "symbol",
+  "map": "https://2gis.ru/kazan/firm/2956015536441104"
+}

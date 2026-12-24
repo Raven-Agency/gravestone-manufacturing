@@ -1,0 +1,84 @@
+{
+  "key": "1073 — Сеть салонов ритуальных услуг",
+  "identity": {
+    "name": "Сеть салонов ритуальных услуг",
+    "type": "Памятники · Казань",
+    "intro": "Памятники и надписи в Казани",
+    "description": "Для салона на Мусина подготовьте вопрос о надписи, мусульманском оформлении и установке памятника.",
+    "pitch": "Подготовьте вопросы о памятнике для этого адреса. Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Сеть салонов ритуальных услуг"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "inscription",
+        "label": "Надписи",
+        "origin": "verified",
+        "task": "Отдельно обозначьте количество надписей и их расположение.",
+        "question": "Как разместить строки? Имена и даты сейчас не нужны."
+      },
+      {
+        "id": "tradition",
+        "label": "Мусульманские памятники",
+        "origin": "verified",
+        "task": "Обсудите форму памятника и требования к оформлению.",
+        "question": "Какие требования к форме и надписи для вас важны?"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "origin": "verified",
+        "task": "Разделите сам памятник и подготовку места для установки.",
+        "question": "Есть ли основание? Что нужно сохранить на месте монтажа?"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "origin": "verified",
+        "task": "Отметьте границы ограды и положение входа.",
+        "question": "Каковы границы участка и где нужен проход?"
+      },
+      {
+        "id": "item-b6ccba067",
+        "label": "Скамейки и стойки",
+        "origin": "verified",
+        "task": "Уточните вариант, размеры и условия для этого пункта каталога.",
+        "question": "Какой предмет и куда нужно установить?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Что сообщить салону при выборе оформления?",
+        "answer": "Укажите пожелания к надписи и форме. Возможность исполнения и порядок монтажа подтвердит салон на Мусина.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Мусина, 10 к3"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}",
+  "map": "https://2gis.ru/kazan/firm/2956015536760332",
+  "site": "https://ritual-kzn.ru/"
+}

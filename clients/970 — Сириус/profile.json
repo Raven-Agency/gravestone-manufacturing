@@ -1,0 +1,104 @@
+{
+  "key": "970 — Сириус",
+  "identity": {
+    "name": "Сириус",
+    "type": "Памятники · Казань",
+    "intro": "Вертикальная или горизонтальная стела",
+    "description": "В каталоге «Сириус» есть вертикальные, горизонтальные и комбинированные памятники. Обсудите, как разместить надпись.",
+    "pitch": "Подготовьте вопросы о памятнике для «Сириус». Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · Сириус"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "vertical",
+        "label": "Вертикальные стелы",
+        "origin": "verified",
+        "task": "Сравните высоту и ширину вертикальной модели.",
+        "question": "Какая высота соответствует вашим пожеланиям?"
+      },
+      {
+        "id": "horizontal",
+        "label": "Горизонтальные стелы",
+        "origin": "verified",
+        "task": "Сопоставьте ширину камня и число надписей.",
+        "question": "Какая ширина доступна на участке?"
+      },
+      {
+        "id": "combined",
+        "label": "Комбинированные памятники",
+        "origin": "verified",
+        "task": "Уточните сочетания материалов и форм.",
+        "question": "Какие сочетания форм и материалов нужно сравнить?"
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "origin": "verified",
+        "task": "Разделите сам памятник и подготовку места для установки.",
+        "question": "Есть ли основание? Что нужно сохранить на месте монтажа?"
+      },
+      {
+        "id": "fence",
+        "label": "Ограды",
+        "origin": "verified",
+        "task": "Отметьте границы ограды и положение входа.",
+        "question": "Каковы границы участка и где нужен проход?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как выбрать между вертикальной и горизонтальной формой?",
+        "answer": "Сравните число надписей и доступную ширину участка. Спросите о размерах выбранного изделия и варианте монтажа.",
+        "origin": "verified"
+      }
+    ],
+    "models": [
+      {
+        "id": "solo",
+        "form": "single",
+        "label": "Вертикальный",
+        "origin": "verified",
+        "summary": "Схематическое изображение вида, не фотография изделия.",
+        "clarify": "Уточните реальные размеры и материал.",
+        "description": "Пример формы: вертикальный"
+      },
+      {
+        "id": "pair",
+        "form": "double",
+        "label": "Горизонтальный",
+        "origin": "verified",
+        "summary": "Схематическое изображение вида, не фотография изделия.",
+        "clarify": "Уточните реальные размеры и материал.",
+        "description": "Пример формы: горизонтальный"
+      }
+    ],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Декабристов, 203А"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#0c0b17;--backdrop:#1f1b30;--dialog:#1f1b30;--surface:#302940;--field:#1f1b30;--heading:#e4dfea;--display:#e4dfea;--active:#eeeaf3;--action:#eeeaf3;--ink:#0c0b17;--rule:#d2b88a;--outline:#d2b88a;--focus:#eeeaf3;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,192px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} .world[data-client] .client-brand img:first-child{background:#edf2fa;border-radius:3px;padding:3px 6px}",
+  "markKind": "wordmark",
+  "logo": "/client-art/970/sirius.png",
+  "site": "https://rit-kzn.ru/"
+}

@@ -1,0 +1,58 @@
+{
+  "key": "1080 — МФЦ-Ритуал",
+  "identity": {
+    "name": "МФЦ-Ритуал",
+    "type": "Памятники · Казань",
+    "intro": "Индивидуальное надгробие и монтаж",
+    "description": "В мемориальном направлении МФЦ-Ритуал сравните гранит и мрамор. Основание и монтаж обсудите отдельно от изготовления.",
+    "pitch": "Подготовьте вопросы о памятнике для «МФЦ-Ритуал». Черновик можно проверить и скопировать.",
+    "status": "Демонстрационная страница · МФЦ-Ритуал"
+  },
+  "known": {
+    "services": [
+      {
+        "id": "carving",
+        "label": "Изготовление",
+        "origin": "verified",
+        "task": "Опишите форму и размеры будущего изделия.",
+        "question": "Какая форма нужна? Укажите размеры участка и число надписей."
+      },
+      {
+        "id": "fitting",
+        "label": "Установка",
+        "origin": "verified",
+        "task": "Разделите сам памятник и подготовку места для установки.",
+        "question": "Есть ли основание? Что нужно сохранить на месте монтажа?"
+      }
+    ],
+    "questions": [
+      {
+        "id": "local",
+        "label": "Как сравнить гранит и мрамор?",
+        "answer": "Попросите варианты одного размера из обоих материалов и отдельно уточните стоимость монтажа.",
+        "origin": "verified"
+      }
+    ],
+    "models": [],
+    "contacts": [
+      {
+        "id": "address",
+        "kind": "address",
+        "label": "Адрес",
+        "origin": "verified",
+        "value": "Казань, Сибирский тракт, 31а"
+      }
+    ]
+  },
+  "notes": {
+    "hero": "Эскизы и комплектации показаны для сравнения, а не как фотографии работ. Отмеченные примеры не подтверждены организацией.",
+    "process": "«Пример» обозначает иллюстративные записи, а не условия организации."
+  },
+  "workshopTitle": "От замысла к заказу",
+  "workshopLabel": "Подготовка заказа",
+  "theme": ".client-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}.client-links a{font-size:var(--small);text-decoration:underline;text-underline-offset:.2em}.world[data-client] .client-brand{max-width:min(25vw,270px);gap:.65em}.world[data-client] .client-brand span{font:500 clamp(15px,1.3vw,23px)/1.02 var(--serif);word-break:normal;text-wrap:balance}.world[data-client] .client-brand img:first-child{width:auto;max-width:clamp(38px,4.7vw,87px);height:auto;max-height:46px;object-fit:contain}.world[data-client] .scene>.eyebrow{max-width:47%}@media(max-width:760px){.world[data-client] .client-brand{max-width:53vw}.world[data-client] .client-brand span{font-size:clamp(13px,3.8vw,19px)}.world[data-client] .client-brand img:first-child{max-width:43px;max-height:32px}.world[data-client] .scene>.eyebrow{max-width:58%}}:root:has(.world[data-client]){--canvas:#140c0d;--backdrop:#28181a;--dialog:#28181a;--surface:#3a2427;--field:#28181a;--heading:#eee0db;--display:#eee0db;--active:#f8efe9;--action:#f8efe9;--ink:#140c0d;--rule:#dfaba8;--outline:#dfaba8;--focus:#f8efe9;}:root:has(.world[data-client]) #masthead{background:color-mix(in srgb,var(--canvas) 94%,transparent)}.world[data-client]::before{background:radial-gradient(ellipse 42% 13% at 38% 10%,var(--backdrop),transparent),radial-gradient(ellipse 50% 15% at 38% 92%,var(--field),transparent)} .world[data-client] .client-brand.has-wordmark img:first-child{max-width:min(23vw,192px);width:auto;max-height:47px}.world[data-client] .client-brand.has-wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)} .world[data-client] .client-brand img:first-child{background:#edf2fa;border-radius:3px;padding:3px 6px}",
+  "markKind": "seal",
+  "logo": "/client-art/1080/mfc.png",
+  "map": "https://2gis.ru/kazan/firm/70000001104097273",
+  "site": "https://kazan.mfc-ritual.ru/pamyatniki/"
+}

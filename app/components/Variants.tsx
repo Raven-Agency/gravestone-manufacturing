@@ -3,10 +3,10 @@ import {Example,Note} from './Shared'
 import {Layer} from './Layer'
 import {Configurator} from './Configurator'
 
-const models=content.models
+type Props={models?:typeof content.models}
 const viewSizes=(mini:boolean,form:string)=>mini?'(max-width:760px) 55px, 6vw'
  :form==='double'?'(max-width:760px) 26vw, (max-width:1920px) 16vw, 307px':'(max-width:760px) 26vw, 14vw'
-function Models({mini=false}:{mini?:boolean}){
+function Models({mini=false,models=content.models}:{mini?:boolean}&Props){
  return <div className={mini?'modelset mini':'modelset wide'} data-surface={mini?'miniatures':'gallery'}>
     {mini&&<div className="model-head"><h2>Варианты</h2></div>}
     <div className="samples">
@@ -24,11 +24,11 @@ function Models({mini=false}:{mini?:boolean}){
     </div>
    </div>
 }
-export function Miniatures(){return <Models mini/>}
-export function Variants(){
+export function Miniatures({models}:Props={}){return <Models mini models={models}/>}
+export function Variants({models=content.models}:Props={}){
  return <section id="variants" tabIndex={-1} aria-labelledby="gallery-title" className="variants">
    <h2 className="side-label" id="gallery-title">Варианты памятников</h2>
-   <Models/>
+   <Models models={models}/>
    <Note show={illustrative(models)}>{labels.gallery}</Note>
    <Configurator/>
  </section>
